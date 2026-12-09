@@ -166,17 +166,20 @@ async function sendOrder(){
   btn.disabled=true;
   btn.textContent="Procesando...";
 
-  try{
-    const r=await fetch("https://gxlbrujesbmdrnbsxkcd.supabase.co/functions/v1/crear-compra",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        name,phone,address,city,postal,note,method,
-        items:S.cart.map(i=>({
-          pid:i.pid,s:i.s||"Único",c:i.c||"Único",q:i.q
-        }))
-      })
-    });
+  try{const r=await fetch("https://gxlbrujesbmdrnbsxkcd.supabase.co/functions/v1/crear-compra",{
+  method:"POST",
+  headers:{
+    "Content-Type":"application/json",
+    "apikey":SUPABASE_ANON_KEY,
+    "Authorization":"Bearer "+SUPABASE_ANON_KEY
+  },
+  body:JSON.stringify({
+    name,phone,address,city,postal,note,method,
+    items:S.cart.map(i=>({
+      pid:i.pid,s:i.s||"Único",c:i.c||"Único",q:i.q
+    }))
+  })
+});
 
     const data=await r.json();
     if(!r.ok)throw new Error(data.error||"No se pudo crear el pedido.");
