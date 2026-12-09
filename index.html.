@@ -167,7 +167,7 @@ async function sendOrder(){
   btn.textContent="Procesando...";
 
   try{
-    const r=await fetch("/.netlify/functions/create-preference",{
+    const r=await fetch("https://gxlbrujesbmdrnbsxkcd.supabase.co/functions/v1/crear-compra",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({
