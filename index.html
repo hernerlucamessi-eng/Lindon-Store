@@ -32,6 +32,39 @@ nav{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;scrollbar-width:none}
 .row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}.f label{display:block;font-size:12px;color:var(--mut);margin:10px 0 3px;text-transform:uppercase;letter-spacing:.06em}
 .muted{color:var(--mut)}.card{background:var(--card);border:1px solid var(--line);padding:12px;margin:8px 0}footer{background:var(--blk);color:var(--onblk);text-align:center;padding:26px 14px;font-size:12px;letter-spacing:.08em}
 .wa{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;background:#25d366;color:#fff;text-decoration:none;font:700 12px Arial;letter-spacing:.06em;padding:12px 16px;border-radius:30px;box-shadow:0 4px 14px #0005}
+
+/* LINDON STORE — premium responsive storefront */
+:root{--bg:#f8f7f4;--card:#fff;--ink:#171714;--mut:#77736b;--gold:#b89a62;--beige:#eee9df;--line:#e8e4dc;--blk:#171714;--onblk:#faf8f2}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;background:var(--bg)}
+header{padding:17px clamp(18px,5vw,72px);min-height:76px;box-shadow:0 1px 0 #ffffff12}
+.logo{gap:12px}.logo b{width:39px;height:39px;font-size:25px}.logo span{font-size:21px;letter-spacing:.32em}.logo small{font-size:9px;letter-spacing:.72em}
+.ic{font-size:22px;padding:8px 10px;cursor:pointer}
+.hero{margin:22px auto 0;width:calc(100% - 36px);max-width:1440px;height:clamp(300px,43vw,530px);border-radius:3px;padding:clamp(24px,5vw,70px);background-image:linear-gradient(90deg,#10100ff0 0%,#10100fa8 48%,#10100f12 100%),linear-gradient(135deg,#24211b,#766348);box-shadow:0 14px 36px #1b17100f}
+.hero h2{font-size:clamp(38px,6vw,76px);line-height:.98;max-width:650px;letter-spacing:-.025em;margin-bottom:24px}
+.hero p{font-size:11px;letter-spacing:.24em;margin-bottom:12px;color:#d5bd8e}
+.btn{border-radius:2px;transition:transform .2s;min-height:42px}.btn:hover{transform:translateY(-1px)}.btn.gold{background:#c5a873;color:#171714;font-weight:700}
+nav{max-width:1440px;margin:18px auto 0;padding:12px clamp(18px,5vw,72px);gap:10px;border-bottom:1px solid var(--line)}
+nav button{font-size:12px;letter-spacing:.04em;padding:10px 17px;border-color:transparent;border-radius:2px;color:var(--mut)}
+nav .on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tools{max-width:1440px;margin:0 auto;padding:18px clamp(18px,5vw,72px);gap:12px}
+.tools input,.tools select{border-radius:2px;border-color:#ded9d0;background:#fff;min-height:45px;font-size:13px}
+.tools input{max-width:520px}.tools select{max-width:180px}
+.sec{max-width:1440px;margin:0 auto;padding:14px clamp(18px,5vw,72px) 8px}.sec h2{font-size:clamp(29px,3vw,40px);letter-spacing:-.02em;margin:12px 0 8px}
+.grid{max-width:1440px;margin:0 auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:10px clamp(18px,5vw,72px) 42px}
+.p{border:0;background:transparent;overflow:hidden;transition:transform .25s}.p img,.ph{aspect-ratio:4/5;background:#efede8;transition:transform .5s}.p:hover img{transform:scale(1.035)}
+.p>div{padding:13px 2px 8px}.p h3{font-family:Inter,Arial,sans-serif;font-size:13px;font-weight:500;line-height:1.4;margin-bottom:7px}
+.pr{font-size:14px;font-weight:700}.old{font-size:12px;color:#999}.tag{top:12px;left:12px;background:#c5a873;font-size:9px;padding:6px 9px}.tag.k{background:#171714;color:white}
+.modal{backdrop-filter:blur(5px)}.sheet{max-width:620px;border-radius:8px 8px 0 0;padding:24px clamp(18px,4vw,30px);box-shadow:0 -12px 50px #0002}.sheet h2{font-size:32px}.gal img{height:min(62vw,390px);object-fit:cover}
+footer{padding:48px 18px 42px;background:#171714;color:#e9e4d9;line-height:1.9;font-size:11px;letter-spacing:.13em}
+footer .serif{font-size:27px!important;letter-spacing:.2em;margin-bottom:10px}
+.wa{right:22px;bottom:22px;padding:14px 19px;box-shadow:0 8px 25px #0003;font-size:11px}
+.announcement{background:#b89a62;color:#171714;text-align:center;padding:8px 12px;font-size:10px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+.trust-strip{max-width:1440px;margin:0 auto;padding:20px clamp(18px,5vw,72px) 4px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.trust-item{display:flex;align-items:center;gap:10px;padding:12px 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.trust-item b{display:block;color:var(--ink);font-size:10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.p>div{padding:16px 2px}.p h3{font-size:14px}.trust-strip{gap:22px}.trust-item{justify-content:center;padding:18px}}
+@media(min-width:1050px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}.hero{margin-top:28px}.tools{padding-top:24px}}
+@media(max-width:520px){.announcement{font-size:9px;letter-spacing:.11em}.hero{width:calc(100% - 24px);margin-top:12px;height:330px}.hero h2{max-width:330px}.grid{gap:11px;padding-left:12px;padding-right:12px}.sec{padding-left:16px;padding-right:16px}.trust-strip{padding-left:14px;padding-right:14px;gap:5px}.trust-item{display:block;text-align:center;font-size:8px;line-height:1.45;padding:10px 4px}.trust-item b{font-size:8px}.wa{right:14px;bottom:14px}}
 </style></head><body><div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
@@ -61,7 +94,7 @@ async function init(){render();if(!sb){failed=true;render();return}
  try{await pull();sb.channel("tienda").on("postgres_changes",{event:"*",schema:"public",table:"products"},()=>pull().catch(()=>{})).on("postgres_changes",{event:"*",schema:"public",table:"settings"},()=>pull().catch(()=>{})).subscribe()}catch(e){failed=true;render()}}
 function render(){
   const m=S.modal,y=window.scrollY;
-  $("#app").innerHTML=head()+shop()+foot()+(m?modal():"")+`<a class="wa" href="${waLink("Hola LINDON STORE! Quisiera hacer una consulta.")}" target="_blank" rel="noopener">WhatsApp</a>`;
+  $("#app").innerHTML=`<div class="announcement">ENVÍOS Y NOVEDADES · DESCUBRÍ LINDON STORE</div>`+head()+shop()+foot()+(m?modal():"")+`<a class="wa" href="${waLink("Hola LINDON STORE! Quisiera hacer una consulta.")}" target="_blank" rel="noopener">WhatsApp</a>`;
   bind();
 }
 const cartN=()=>S.cart.reduce((a,i)=>a+i.q,0);
@@ -86,7 +119,7 @@ function shop(){
   if(failed&&!loaded)return `<div class="sec"><h2>Catálogo no disponible</h2><p class="muted">No se pudo conectar con la base de datos. Intentá de nuevo en unos minutos.</p></div>`;
   const b=(cfg.banners||[])[0]||{},l=list(),home=!S.cat&&!S.q&&!S.offers;
   const offers=products.filter(p=>p.active!==false&&p.offer>0&&p.offer<p.price).slice(0,8);
-  return `${home?`<div class="hero" ${b.img?`style="background-image:url(${img(b.img)})"`:""}><p>${esc(b.sub||"Nueva temporada")}</p><h2>${esc(b.title||"Elegancia que te acompaña")}</h2><div><button class="btn gold" data-off="1">Ver ofertas</button></div></div>`:""}
+  return `${home?`<div class="hero" ${b.img?`style="background-image:url(${img(b.img)})"`:""}><p>${esc(b.sub||"Nueva temporada")}</p><h2>${esc(b.title||"Elegancia que te acompaña")}</h2><div><button class="btn gold" data-off="1">Ver ofertas</button></div></div><div class="trust-strip"><div class="trust-item">✦ <span><b>Selección especial</b>Productos elegidos</span></div><div class="trust-item">◇ <span><b>Compra simple</b>Pagá online de forma segura</span></div><div class="trust-item">↗ <span><b>Atención directa</b>Estamos para ayudarte</span></div></div>`:""}
 <nav><button class="${!S.cat?"on":""}" data-cat="">Todo</button>${CATS.map(c=>`<button class="${S.cat===c?"on":""}" data-cat="${c}">${c}</button>`).join("")}</nav>
 <div class="tools"><input id="q" type="search" placeholder="Buscar productos…" value="${esc(S.q)}"><select id="sort"><option value="">Orden</option><option value="a" ${S.sort==="a"?"selected":""}>Menor precio</option><option value="d" ${S.sort==="d"?"selected":""}>Mayor precio</option></select></div>
 <div class="tools" style="padding-top:0"><button class="btn sm ${S.offers?"gold":"line"}" data-off="2">Ofertas</button><button class="btn sm ${S.onlyStock?"gold":"line"}" data-stk="1">Con stock</button></div>
