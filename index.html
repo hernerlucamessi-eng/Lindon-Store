@@ -280,6 +280,8 @@ footer{background:#211a1c!important}
 <script src="config.js"></script>
 <script>
 const CATS=["Mujer","Hombre","Unisex","Niños","Zapatillas","Calzado","Mochilas y bolsos","Blanquería"];
+const AUDIENCES=["Mujer","Hombre","Niños","Unisex"];
+const SHOP_CATS=["Ropa","Zapatillas","Calzado","Mochilas y bolsos","Blanquería"];
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ars=n=>"$"+Number(n||0).toLocaleString("es-AR");
@@ -322,13 +324,14 @@ const CATEGORY_COVERS={
 "Mochilas y bolsos":"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1200&q=85",
 "Blanquería":"https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=85"
 };
-function categoryTiles(){return `<section class="category-showcase"><div class="category-grid">${CATS.map(cat=>{const p=products.find(x=>x.cat===cat&&x.imgs&&x.imgs[0]);const key=({"Mujer":"mujer","Hombre":"hombre","Unisex":"unisex","Niños":"ninos","Zapatillas":"zapatillas","Calzado":"calzado","Mochilas y bolsos":"mochilas","Blanquería":"blanqueria"})[cat];const cover=cfg.settings?.["cover_"+key+"_img"]||CATEGORY_COVERS[cat]||p?.imgs?.[0];const photo=cover?`style="background-image:linear-gradient(0deg,#000b,rgba(0,0,0,.05) 80%),url(${esc(cover)})"`:"";const sub=({"Mujer":"Estilo en cada detalle","Hombre":"Comodidad y actitud","Unisex":"Para todos","Niños":"Pequeños con estilo","Zapatillas":"Pasos con estilo","Calzado":"Comodidad siempre","Mochilas y bolsos":"Llevá lo que necesitás","Blanquería":"Descansá mejor"})[cat];return `<button class="category-tile" data-cat="${esc(cat)}" ${photo}><span class="tile-title">${esc(cat.toUpperCase())}</span><small>${sub}</small><b>↗</b></button>`}).join("")}</div></section>`}
+function categoryTiles(){const audienceView=!!S.audience;const items=audienceView?SHOP_CATS:AUDIENCES;return `<section class="category-showcase"><div class="showcase-heading"><span>${audienceView?"ELEGÍ UNA CATEGORÍA":"COMPRAR POR GÉNERO"}</span><h2>${audienceView?esc(S.audience):"Encontrá tu estilo"}</h2></div><div class="category-grid">${items.map(cat=>{const key=({"Mujer":"mujer","Hombre":"hombre","Unisex":"unisex","Niños":"ninos","Ropa":"mujer","Zapatillas":"zapatillas","Calzado":"calzado","Mochilas y bolsos":"mochilas","Blanquería":"blanqueria"})[cat];const cover=cfg.settings?.["cover_"+key+"_img"]||CATEGORY_COVERS[cat]||products.find(x=>(cat==="Ropa"?x.cat===S.audience:x.cat===cat)&&x.imgs?.[0])?.imgs?.[0];const photo=cover?`style="background-image:linear-gradient(0deg,#000b,rgba(0,0,0,.05) 80%),url(${esc(cover)})"`:"";const sub=({"Mujer":"Colección mujer","Hombre":"Colección hombre","Niños":"Moda para los más chicos","Unisex":"Para todos","Ropa":"Indumentaria y prendas","Zapatillas":"Deportivas y urbanas","Calzado":"Estilo para cada paso","Mochilas y bolsos":"Llevá lo que necesitás","Blanquería":"Confort para tu hogar"})[cat];return `<button class="category-tile" ${audienceView?`data-cat="${esc(cat)}"`:`data-audience="${esc(cat)}"`} ${photo}><span class="tile-title">${esc(cat.toUpperCase())}</span><small>${sub}</small><b>↗</b></button>`}).join("")}</div>${audienceView?`<button class="btn line" style="margin-top:18px" data-audience="">← Volver a públicos</button>`:""}</section>`}
 function instagramSection(){const url=cfg.settings?.instagram_url,imgUrl=cfg.settings?.instagram_img;if(!url)return "";return `<section class="instagram-section"><div><span>SEGUINOS</span><h2>También estamos en Instagram</h2><p>Descubrí novedades, ingresos y productos destacados.</p><a class="btn gold" href="${esc(url)}" target="_blank" rel="noopener">VISITAR INSTAGRAM ↗</a></div>${imgUrl?`<img src="${esc(imgUrl)}" alt="LINDON STORE en Instagram">`:""}</section>`}
 function foot(){return `<footer><div class="footer-inner"><div><div class="serif footer-brand">LINDON STORE<span>.</span></div><p>ESTILO QUE TE ACOMPAÑA.</p></div><div class="footer-links">MUJER　·　HOMBRE　·　UNISEX　·　NIÑOS<br>CALZADO　·　ACCESORIOS　·　HOGAR</div><div class="footer-copy">© ${new Date().getFullYear()} LINDON STORE · TODOS LOS DERECHOS RESERVADOS</div></div></footer>`}
 function list(){
   let l=products.filter(p=>p.active!==false);
-  if(S.cat)l=l.filter(p=>p.cat===S.cat);
-   if(S.audience)l=l.filter(p=>p.audience===S.audience);
+  if(S.cat==="Ropa")l=l.filter(p=>p.cat===S.audience||p.audience===S.audience);
+  else if(S.cat)l=l.filter(p=>p.cat===S.cat);
+  if(S.audience)l=l.filter(p=>p.audience===S.audience||(S.cat==="Ropa"&&p.cat===S.audience));
   if(S.offers)l=l.filter(p=>p.offer>0&&p.offer<p.price);
   if(S.onlyStock)l=l.filter(p=>stock(p)>0);
   if(S.favoritesOnly)l=l.filter(p=>S.favorites.includes(String(p.id)));
@@ -342,7 +345,7 @@ ${o?`<span class="tag">OFERTA -${Math.round(100-p.offer/p.price*100)}%</span>`:f
 <div><h3>${esc(p.name)}</h3><span class="pr">${ars(price(p))}</span>${o?`<span class="old">${ars(p.price)}</span>`:""}</div></div>`}
 function shop(){
  if(failed&&!loaded)return `<div class="sec"><h2>Catálogo no disponible</h2><p class="muted">No se pudo conectar con la base de datos. Intentá de nuevo en unos minutos.</p></div>`;
- const l=list(),home=!S.cat&&!S.q&&!S.offers&&!S.favoritesOnly;
+ const l=list(),home=!S.cat&&!S.q&&!S.offers&&!S.favoritesOnly;const audienceHome=home&&!!S.audience;
  let featuredIds=[];try{featuredIds=JSON.parse(cfg.settings?.featured_products||"[]").map(String)}catch(e){}
  const featured=featuredIds.map(id=>products.find(p=>String(p.id)===id)).filter(p=>p&&p.active!==false).slice(0,8);
  const offers=products.filter(p=>p.active!==false&&p.offer>0&&p.offer<p.price).slice(0,8);
@@ -351,11 +354,11 @@ function shop(){
  const catHero=cover?`<div class="category-heading"><span>LINDON STORE · COLECCIÓN</span><h2>${esc(cover.title)}</h2><p>${esc(cover.sub)}</p></div>`:"";
   const audienceCats=["Zapatillas","Calzado","Mochilas y bolsos"];
   const audienceBar=S.cat&&audienceCats.includes(S.cat)?`<div class="audience-filter"><button class="${!S.audience?"on":""}" data-audience="">Todos</button>${["Mujer","Hombre","Niños","Unisex"].map(a=>`<button class="${S.audience===a?"on":""}" data-audience="${a}">${a}</button>`).join("")}</div>`:"";
- return `<nav class="category-nav"><button class="${!S.cat?"on":""}" data-cat="">Todo</button>${CATS.map(c=>`<button class="${S.cat===c?"on":""}" data-cat="${c}">${c}</button>`).join("")}</nav>${home?categoryTiles():catHero}${audienceBar}
- ${home?`<div class="trust-strip"><div>🚚 <b>Envíos a todo el país</b></div><div>▣ <b>Pagá como quieras</b></div><div>✓ <b>Compra segura</b></div><div>♧ <b>Atención personalizada</b></div><div>☆ <b>Productos de calidad</b></div></div>`:""}
+ return `<nav class="category-nav">${AUDIENCES.map(a=>`<button class="${S.audience===a?"on":""}" data-audience="${a}">${a}</button>`).join("")}<button data-audience="" class="${!S.audience?"on":""}">Todo</button></nav>${home?categoryTiles():catHero}${audienceBar}
+ ${home&&!audienceHome?`<div class="trust-strip"><div>🚚 <b>Envíos a todo el país</b></div><div>▣ <b>Pagá como quieras</b></div><div>✓ <b>Compra segura</b></div><div>♧ <b>Atención personalizada</b></div><div>☆ <b>Productos de calidad</b></div></div>`:""}
  <div class="tools"><select id="sort"><option value="">Ordenar</option><option value="a" ${S.sort==="a"?"selected":""}>Menor precio</option><option value="d" ${S.sort==="d"?"selected":""}>Mayor precio</option></select><button class="btn sm ${S.offers?"gold":"line"}" data-off="2">Ofertas</button><button class="btn sm ${S.onlyStock?"gold":"line"}" data-stk="1">Con stock</button><button class="btn sm ${S.favoritesOnly?"gold":"line"}" data-favs="1">♡ Favoritos</button></div>
- ${home?`<section class="featured-layout"><div class="campaign-tile"><span>LINDON STORE</span><h2>MODA PARA TODOS</h2><p>VESTITE COMO TE GUSTA</p><button class="btn" data-cat="">Comprar ahora ↗</button></div><div class="featured-area"><div class="featured-title"><h2>MÁS ELEGIDOS</h2><button class="btn sm" data-cat="">Ver todos →</button></div>${featured.length?`<div class="grid featured-grid">${featured.map(card).join("")}</div>`:`<p class="muted">Elegí productos destacados desde el panel para mostrarlos acá.</p>`}</div></section>${offers.length?`<div class="sec"><h2>Ofertas</h2></div><div class="grid">${offers.map(card).join("")}</div>`:""}${instagramSection()}`:""}
- ${!home?`<div class="sec"><h2>${S.offers?"Ofertas":S.cat||"Catálogo"}</h2></div>${!loaded?`<p class="sec muted">Cargando…</p>`:l.length?`<div class="grid">${l.map(card).join("")}</div>`:`<p class="sec muted">No hay productos para mostrar.</p>`}`:""}
+ ${home&&!audienceHome?`<section class="featured-layout"><div class="campaign-tile"><span>LINDON STORE</span><h2>MODA PARA TODOS</h2><p>VESTITE COMO TE GUSTA</p><button class="btn" data-cat="">Comprar ahora ↗</button></div><div class="featured-area"><div class="featured-title"><h2>MÁS ELEGIDOS</h2><button class="btn sm" data-cat="">Ver todos →</button></div>${featured.length?`<div class="grid featured-grid">${featured.map(card).join("")}</div>`:`<p class="muted">Elegí productos destacados desde el panel para mostrarlos acá.</p>`}</div></section>${offers.length?`<div class="sec"><h2>Ofertas</h2></div><div class="grid">${offers.map(card).join("")}</div>`:""}${instagramSection()}`:""}
+ ${!home?`<div class="sec"><h2>${S.offers?"Ofertas":S.cat==="Ropa"?"Ropa · "+S.audience:S.cat||"Catálogo"}</h2></div>${!loaded?`<p class="sec muted">Cargando…</p>`:l.length?`<div class="grid">${l.map(card).join("")}</div>`:`<p class="sec muted">No hay productos para mostrar.</p>`}`:""}
  `;
 }
 function modal(){
@@ -484,8 +487,8 @@ function bind(){
   A("[data-menu-close]",()=>{S.menu=false;render()});
   A("[data-dcat]",e=>{S.cat=e.dataset.dcat;S.audience="";S.offers=false;S.menu=false;S.q="";render();scrollTo(0,0)});
   A("[data-go]",e=>{S.view=e.dataset.go;S.edit=null;render();scrollTo(0,0)});
-  A("[data-cat]",e=>{S.cat=e.dataset.cat;S.audience="";S.offers=false;render()});
-   A("[data-audience]",e=>{S.audience=e.dataset.audience;render()});
+  A("[data-cat]",e=>{S.cat=e.dataset.cat;S.offers=false;if(!S.audience)S.audience="";render();scrollTo(0,0)});
+   A("[data-audience]",e=>{S.audience=e.dataset.audience;S.cat="";S.offers=false;S.favoritesOnly=false;render();scrollTo(0,0)});
   A("[data-off]",e=>{S.offers=!S.offers||e.dataset.off==="1";render();scrollTo(0,300)});
   A("[data-stk]",()=>{S.onlyStock=!S.onlyStock;render()});
   A("[data-favs]",()=>{S.favoritesOnly=!S.favoritesOnly;S.cat="";S.offers=false;render()});
