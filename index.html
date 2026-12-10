@@ -301,7 +301,7 @@ async function init(){render();if(!sb){failed=true;render();return}
  try{await pull();sb.channel("tienda").on("postgres_changes",{event:"*",schema:"public",table:"products"},()=>pull().catch(()=>{})).on("postgres_changes",{event:"*",schema:"public",table:"settings"},()=>pull().catch(()=>{})).subscribe()}catch(e){failed=true;render()}}
 function render(){
   const m=S.modal,y=window.scrollY;
-  $("#app").innerHTML=`<div class="announcement">ENVÍOS Y NOVEDADES · DESCUBRÍ LINDON STORE</div>`+head()+shop()+foot()+(S.menu?drawer():"")+(m?modal():"")+`<a class="wa" href="${waLink("Hola LINDON STORE! Quisiera hacer una consulta.")}" target="_blank" rel="noopener">WhatsApp</a>`;
+  $("#app").innerHTML=head()+shop()+foot()+(S.menu?drawer():"")+(m?modal():"")+`<a class="wa" href="${waLink("Hola LINDON STORE! Quisiera hacer una consulta.")}" target="_blank" rel="noopener">WhatsApp</a>`;
   bind();
 }
 const cartN=()=>S.cart.reduce((a,i)=>a+i.q,0);
@@ -344,8 +344,7 @@ function shop(){
  const key=({"Mujer":"mujer","Hombre":"hombre","Niños":"ninos","Zapatillas":"zapatillas","Calzado":"calzado","Mochilas y bolsos":"mochilas","Blanquería":"blanqueria"})[S.cat]||"";
  const cover=key?{title:cfg.settings?.["cover_"+key+"_title"]||S.cat,sub:cfg.settings?.["cover_"+key+"_sub"]||"Descubrí la colección"}:null;
  const catHero=cover?`<div class="category-heading"><span>LINDON STORE · COLECCIÓN</span><h2>${esc(cover.title)}</h2><p>${esc(cover.sub)}</p></div>`:"";
- return `${home?categoryTiles():catHero}
- <nav class="category-nav"><button class="${!S.cat?"on":""}" data-cat="">Todo</button>${CATS.map(c=>`<button class="${S.cat===c?"on":""}" data-cat="${c}">${c}</button>`).join("")}</nav>
+ return `<nav class="category-nav"><button class="${!S.cat?"on":""}" data-cat="">Todo</button>${CATS.map(c=>`<button class="${S.cat===c?"on":""}" data-cat="${c}">${c}</button>`).join("")}</nav>${home?categoryTiles():catHero}
  ${home?`<div class="trust-strip"><div>🚚 <b>Envíos a todo el país</b></div><div>▣ <b>Pagá como quieras</b></div><div>✓ <b>Compra segura</b></div><div>♧ <b>Atención personalizada</b></div><div>☆ <b>Productos de calidad</b></div></div>`:""}
  <div class="tools"><select id="sort"><option value="">Ordenar</option><option value="a" ${S.sort==="a"?"selected":""}>Menor precio</option><option value="d" ${S.sort==="d"?"selected":""}>Mayor precio</option></select><button class="btn sm ${S.offers?"gold":"line"}" data-off="2">Ofertas</button><button class="btn sm ${S.onlyStock?"gold":"line"}" data-stk="1">Con stock</button><button class="btn sm ${S.favoritesOnly?"gold":"line"}" data-favs="1">♡ Favoritos</button></div>
  ${home?`<section class="featured-layout"><div class="campaign-tile"><span>LINDON STORE</span><h2>MODA PARA TODOS</h2><p>VESTITE COMO TE GUSTA</p><button class="btn" data-cat="">Comprar ahora ↗</button></div><div class="featured-area"><div class="featured-title"><h2>MÁS ELEGIDOS</h2><button class="btn sm" data-cat="">Ver todos →</button></div>${featured.length?`<div class="grid featured-grid">${featured.map(card).join("")}</div>`:`<p class="muted">Elegí productos destacados desde el panel para mostrarlos acá.</p>`}</div></section>${offers.length?`<div class="sec"><h2>Ofertas</h2></div><div class="grid">${offers.map(card).join("")}</div>`:""}${instagramSection()}`:""}
