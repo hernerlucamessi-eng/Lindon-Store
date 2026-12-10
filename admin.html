@@ -31,7 +31,7 @@ nav{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;scrollbar-width:none}
 .wa{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;background:#25d366;color:#fff;text-decoration:none;font:700 12px Arial;letter-spacing:.06em;padding:12px 16px;border-radius:30px;box-shadow:0 4px 14px #0005}
 </style></head><body><div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
-<script>const CATS=["Mujer","Hombre","Niños","Zapatillas","Calzado","Mochilas y bolsos","Blanquería"];
+<script>const CATS=["Mujer","Hombre","Unisex","Niños","Zapatillas","Calzado","Mochilas y bolsos","Blanquería"];
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),ars=n=>"$"+Number(n||0).toLocaleString("es-AR");
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 let S={mode:location.hash.includes("type=recovery")?"reset":"login",tab:"p",edit:null,products:[],orders:[],cfg:{},msg:"",user:null,role:"",batchItems:[]};
