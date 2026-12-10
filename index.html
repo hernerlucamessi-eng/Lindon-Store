@@ -360,6 +360,7 @@ async function sendOrder(){
   },
   body:JSON.stringify({
     name,phone,address,city,postal,note,method,
+    discount_code:S.discountCode||null,discount_percent:Number(S.discountPrize)||0,discount_amount:(S.discountPrize==="30"&&S.cart.reduce((a,i)=>a+i.q*i.pr,0)<70000)?0:Math.round(S.cart.reduce((a,i)=>a+i.q*i.pr,0)*(Number(S.discountPrize)||0)/100),
     items:S.cart.map(i=>({
       pid:i.pid,s:i.s||"Único",c:i.c||"Único",q:i.q
     }))
