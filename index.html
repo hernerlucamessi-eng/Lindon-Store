@@ -312,7 +312,7 @@ function bind(){
   A("[data-dcat]",e=>{S.cat=e.dataset.dcat;S.audience="";S.offers=false;S.menu=false;S.q="";render();scrollTo(0,0)});
   A("[data-go]",e=>{S.view=e.dataset.go;S.edit=null;render();scrollTo(0,0)});
   A("[data-cat]",e=>{S.cat=e.dataset.cat;S.offers=false;if(!S.audience)S.audience="";render();scrollTo(0,0)});
-   A("[data-audience]",e=>{S.audience=e.dataset.audience;S.cat="";S.offers=false;S.favoritesOnly=false;render();scrollTo(0,0)});
+   A("[data-audience]",e=>{S.audience=e.dataset.audience;S.cat="";S.offers=false;S.favoritesOnly=false;S.menu=false;S.q="";render();scrollTo(0,0)});
   A("[data-off]",e=>{S.offers=!S.offers||e.dataset.off==="1";render();scrollTo(0,300)});
   A("[data-stk]",()=>{S.onlyStock=!S.onlyStock;render()});
   A("[data-favs]",()=>{S.favoritesOnly=!S.favoritesOnly;S.cat="";S.offers=false;render()});
