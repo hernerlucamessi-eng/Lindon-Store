@@ -263,7 +263,8 @@ function bind(){
   const A=(sel,fn)=>document.querySelectorAll(sel).forEach(el=>el.onclick=ev=>{if(el.dataset.close&&ev.target!==el)return;ev.stopPropagation();fn(el)});
   A("[data-menu]",()=>{S.menu=true;render()});
   A("[data-menu-close]",()=>{S.menu=false;render()});
-  A("[data-dcat]",e=>{S.cat=e.dataset.dcat;S.offers=false;S.menu=false;S.q="";render();scrollTo(0,0)});\n  A("[data-go]",e=>{S.view=e.dataset.go;S.edit=null;render();scrollTo(0,0)});
+  A("[data-dcat]",e=>{S.cat=e.dataset.dcat;S.offers=false;S.menu=false;S.q="";render();scrollTo(0,0)});
+  A("[data-go]",e=>{S.view=e.dataset.go;S.edit=null;render();scrollTo(0,0)});
   A("[data-cat]",e=>{S.cat=e.dataset.cat;S.offers=false;render()});
   A("[data-off]",e=>{S.offers=!S.offers||e.dataset.off==="1";render();scrollTo(0,300)});
   A("[data-stk]",()=>{S.onlyStock=!S.onlyStock;render()});
