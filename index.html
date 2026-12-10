@@ -185,38 +185,42 @@ footer{padding:0;text-align:left;letter-spacing:.08em}
 @media(min-width:700px){.category-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.category-tile,.category-tile:first-child{min-height:260px}.category-tile:first-child{grid-row:span 1}}
 @media(max-width:600px){.category-showcase,.instagram-section{padding-left:14px;padding-right:14px;margin:24px auto}.category-grid{gap:9px}.category-tile,.category-tile:first-child{min-height:155px;padding:12px;font-size:11px}.instagram-section{grid-template-columns:1fr;gap:16px}.instagram-section img{max-height:220px}.product-main-image{max-height:58vh}.cart-line>img{width:58px;height:70px}}
 
-/* LINDON STORE — identidad bordó / crema aplicada globalmente */
-:root{--bg:#f8f1eb!important;--card:#fffdfb!important;--ink:#302127!important;--mut:#796b70!important;--gold:#a85d70!important;--beige:#eee1e3!important;--line:#e6d5d9!important;--blk:#542536!important;--onblk:#fff8f3!important;color-scheme:light!important}
-body{background:#f8f1eb!important;color:#302127!important}
-header{background:#542536!important;color:#fff8f3!important}
-.logo b{border-color:#d6a7ae!important;color:#f1cbd0!important}
-.logo small{color:#e6b9c0!important}
-.btn{background:#542536!important;color:#fff8f3!important}
-.btn.gold,.btn.gold:hover{background:#a85d70!important;color:#fff!important}
-.btn.line{border-color:#542536!important;color:#542536!important}
-nav button{border-color:#d9c2c8!important;color:#542536!important;background:#fffaf8!important}
-nav button.on{background:#542536!important;color:#fff8f3!important;border-color:#542536!important}
-.hero{background-color:#542536!important}
-.hero:not([style*="background-image"]){background-image:linear-gradient(125deg,#542536 0%,#7c3d52 58%,#a85d70 100%)!important}
-.hero::after{background:linear-gradient(90deg,rgba(45,17,29,.96) 0%,rgba(84,37,54,.82) 48%,rgba(84,37,54,.18) 100%)!important}
-.hero-kicker,.hero p{color:#f0cbd0!important}
-.hero-mark{color:rgba(255,240,242,.09)!important}
-.showcase-heading span,.instagram-section>div>span{color:#a85d70!important}
-.showcase-heading h2,.instagram-section h2,.sec h2{color:#542536!important}
-.category-tile{background-color:#754052!important}
-.category-tile b{color:#f2cbd2!important}
-.instagram-section{background:#f0e3e4!important}
-.p{border-color:#eadce0!important;background:#fffdfb!important}
-.p .pr,.pr{color:#78384e!important}
-.tag{background:#a85d70!important;color:#fff!important}
-.fav-btn.on{color:#a33f5c!important}
-.trust-strip{background:#f0e3e4!important}
-footer{background:#542536!important;color:#fff8f3!important}
-.footer-brand,.footer-links,.footer-copy,footer p{color:#fff8f3!important}
-.product-main-image,.cart-summary{background:#f0e3e4!important}
-.product-thumbs button.active{border-color:#a85d70!important}
-.cart-grand{border-color:#d9bfc7!important}
-
+/* LINDON STORE — rediseño editorial: bordó, negro y crema (sin dorado) */
+:root{--bg:#f6f1ed!important;--card:#fffdfb!important;--ink:#171416!important;--mut:#746a6b!important;--gold:#7b172b!important;--beige:#eee5e1!important;--line:#e4d9d5!important;--blk:#570d20!important;--onblk:#fffaf7!important;color-scheme:light!important}
+body{background:#f6f1ed!important;color:#171416!important}
+header{background:#f8f4f1!important;color:#570d20!important;border-bottom:1px solid #e7dcd8!important}
+.logo b{border-color:#570d20!important;color:#570d20!important}
+.logo small{color:#570d20!important}
+.btn,.btn.gold,.btn.gold:hover{background:#78152a!important;color:#fff!important;border:0!important}
+.btn.line{background:transparent!important;border:1px solid #78152a!important;color:#78152a!important}
+nav{background:#570d20!important}
+nav button{border-color:#ffffff40!important;color:#fff!important;background:transparent!important}
+nav button.on{background:#fff!important;color:#570d20!important;border-color:#fff!important}
+.hero{background-color:#211a1c!important}
+.hero:not([style*="background-image"]){background-image:linear-gradient(115deg,#171416 0%,#570d20 72%,#8c263d 100%)!important}
+.hero::before{border-color:#ffffff55!important}
+.hero::after{background:linear-gradient(90deg,rgba(16,13,14,.96),rgba(40,18,24,.78) 52%,rgba(40,18,24,.18))!important}
+.hero-kicker,.hero p,.hero-sub{color:#fffaf7!important}
+.hero-mark{color:#ffffff12!important}
+.showcase-heading span,.instagram-section>div>span{color:#78152a!important}
+.showcase-heading h2,.instagram-section h2,.sec h2{color:#171416!important}
+.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.category-tile,.category-tile:first-child{min-height:175px!important;border-radius:12px!important;background-color:#211a1c!important;background-size:cover!important;background-position:center!important;padding:14px!important;font-size:12px!important;letter-spacing:.04em!important;text-shadow:0 2px 12px #000b!important;box-shadow:0 5px 18px #24131616!important}
+.category-tile b{color:#fff!important;background:#570d20cc!important;border-radius:50%!important;width:30px;height:30px;display:grid;place-items:center}
+.instagram-section{background:#eee5e1!important}
+.p{border:1px solid #e4d9d5!important;background:#fffdfb!important;border-radius:12px!important;overflow:hidden}
+.p .pr,.pr{color:#78152a!important}
+.tag{background:#78152a!important;color:#fff!important;border-radius:20px!important}
+.fav-btn.on{color:#78152a!important}
+.trust-strip{background:#eee5e1!important;color:#570d20!important}
+footer{background:#211a1c!important;color:#fffaf7!important}
+.footer-brand,.footer-links,.footer-copy,footer p{color:#fffaf7!important}
+.product-main-image,.cart-summary{background:#eee5e1!important}
+.product-thumbs button.active{border-color:#78152a!important}
+.cart-grand{border-color:#d9c9c5!important}
+@media(min-width:700px){.category-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}.category-tile,.category-tile:first-child{min-height:230px!important}}
+@media(min-width:1250px){.category-grid{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:10px!important}.category-tile,.category-tile:first-child{min-height:245px!important;padding:13px!important;font-size:11px!important}}
+@media(max-width:600px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.category-tile,.category-tile:first-child{min-height:168px!important}.hero::before{border-color:#ffffff40!important}}
 </style></head><body><div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
