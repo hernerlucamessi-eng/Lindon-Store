@@ -173,6 +173,23 @@ footer{background:#050505;color:#fff;padding:34px clamp(18px,4vw,56px);font-size
  .campaign-card small{font-size:10px!important}
  .campaign-card b{font-size:9px!important}
 }
+
+/* ANIMACION DE CONFIRMACION AL AGREGAR AL CARRITO */
+.choice-toast{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:22px;background:rgba(0,0,0,.28);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:choiceBackdrop .22s ease both;pointer-events:none}
+.choice-toast-card{position:relative;isolation:isolate;overflow:hidden;width:min(440px,92vw);padding:34px 24px 30px;text-align:center;color:#fff;background:linear-gradient(145deg,#090909,#242424 52%,#080808);border:1px solid rgba(255,255,255,.48);box-shadow:0 22px 80px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.24);animation:choicePop .62s cubic-bezier(.16,1.35,.35,1) both}
+.choice-toast-card:before{content:"";position:absolute;z-index:-1;inset:-80% -35%;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.04) 43%,rgba(255,255,255,.72) 49%,rgba(255,255,255,.08) 54%,transparent 60%);transform:translateX(-85%) rotate(12deg);animation:choiceShine 1.15s .12s ease-out both}
+.choice-toast-card:after{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.15);pointer-events:none}
+.choice-spark{font-size:23px;line-height:1;color:#e8e8e8;text-shadow:0 0 14px #fff,0 0 28px #aaa;letter-spacing:.45em;margin:0 0 17px;animation:choiceSpark .8s ease both}
+.choice-title{font-size:clamp(25px,6vw,37px);font-weight:950;line-height:1.02;letter-spacing:-.055em;text-transform:uppercase;text-shadow:0 2px 18px rgba(255,255,255,.24);margin:0}
+.choice-sub{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#d0d0d0;margin:13px 0 0}
+.choice-rule{width:54px;height:2px;margin:19px auto 0;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 12px #fff}
+.choice-toast.leaving{animation:choiceFade .35s ease forwards}
+@keyframes choiceBackdrop{from{opacity:0}to{opacity:1}}
+@keyframes choicePop{0%{opacity:0;transform:translateY(24px) scale(.82);filter:blur(8px)}65%{opacity:1;transform:translateY(-3px) scale(1.025);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes choiceShine{0%{transform:translateX(-85%) rotate(12deg)}100%{transform:translateX(85%) rotate(12deg)}}
+@keyframes choiceSpark{0%{opacity:0;transform:scale(.55) rotate(-18deg)}70%{opacity:1;transform:scale(1.18) rotate(5deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes choiceFade{to{opacity:0;transform:scale(.97)}}
+@media(prefers-reduced-motion:reduce){.choice-toast,.choice-toast-card,.choice-toast-card:before,.choice-spark{animation:none!important}}
 </style></head><body><div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
@@ -382,6 +399,16 @@ if(!r.ok)throw new Error(data.error||("Error "+r.status+": "+(raw||"Respuesta va
 }
 
 
+
+function showChoiceToast(){
+  document.querySelector(".choice-toast")?.remove();
+  const el=document.createElement("div");
+  el.className="choice-toast";
+  el.innerHTML='<div class="choice-toast-card"><div class="choice-spark">✦　✧　✦</div><h2 class="choice-title">¡ACERTASTE CON<br>ESTA ELECCIÓN!</h2><p class="choice-sub">Tu producto ya está en el carrito</p><div class="choice-rule"></div></div>';
+  document.body.appendChild(el);
+  window.setTimeout(()=>{el.classList.add("leaving");window.setTimeout(()=>el.remove(),380)},2100);
+}
+
 function bind(){
   const A=(sel,fn)=>document.querySelectorAll(sel).forEach(el=>el.onclick=ev=>{if(el.dataset.close&&ev.target!==el)return;ev.stopPropagation();fn(el)});
   A("[data-menu]",()=>{S.menu=true;render()});
@@ -402,7 +429,7 @@ function bind(){
   A("[data-s]",e=>{S.sel.s=e.dataset.s;render()});A("[data-c]",e=>{S.sel.c=e.dataset.c;render()});
   A("[data-add]",e=>{const p=products.find(x=>x.id===e.dataset.add),v=(p.variants||[]).filter(x=>(!S.sel.s||x.s===S.sel.s)&&(!S.sel.c||x.c===S.sel.c)),max=v.reduce((a,x)=>a+x.n,0);
     const s=S.sel.s||(v[0]&&v[0].s!=="Único"?v[0].s:""),c=S.sel.c||(v[0]&&v[0].c!=="Único"?v[0].c:"");
-    const ex=S.cart.find(i=>i.pid===p.id&&i.s===s&&i.c===c);if(ex){if(ex.q<max)ex.q++}else S.cart.push({pid:p.id,name:p.name,s,c,q:1,pr:price(p),img:(p.imgs||[])[0]||""});saveCart();S.modal="cart";render()});
+    const ex=S.cart.find(i=>i.pid===p.id&&i.s===s&&i.c===c);if(ex){if(ex.q<max)ex.q++}else S.cart.push({pid:p.id,name:p.name,s,c,q:1,pr:price(p),img:(p.imgs||[])[0]||""});saveCart();S.modal="cart";render();showChoiceToast()});
   A("[data-q]",e=>{const[n,d]=e.dataset.q.split(",").map(Number);S.cart[n].q+=d;if(S.cart[n].q<=0)S.cart.splice(n,1);saveCart();render()});
   const q=$("#q");if(q)q.oninput=()=>{S.q=q.value;clearTimeout(window._t);window._t=setTimeout(()=>{render();const x=$("#q");x.focus();x.setSelectionRange(99,99)},250)};
   const so=$("#sort");if(so)so.onchange=()=>{S.sort=so.value;render()};
