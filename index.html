@@ -68,7 +68,7 @@ nav .on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .modal{backdrop-filter:blur(5px)}.sheet{max-width:620px;border-radius:8px 8px 0 0;padding:24px clamp(18px,4vw,30px);box-shadow:0 -12px 50px #0002}.sheet h2{font-size:32px}.gal img{height:min(62vw,390px);object-fit:cover}
 footer{padding:48px 18px 42px;background:#171714;color:#e9e4d9;line-height:1.9;font-size:11px;letter-spacing:.13em}
 footer .serif{font-size:27px!important;letter-spacing:.2em;margin-bottom:10px}
-.wa{right:22px;bottom:22px;padding:14px 19px;box-shadow:0 8px 25px #0003;font-size:11px}
+.wa{right:22px;bottom:22px;padding:15px 20px;background:#25d366;color:#fff;border:2px solid #fff;border-radius:999px;box-shadow:0 8px 25px #0004;font-size:12px;font-weight:800;letter-spacing:.04em;display:flex;align-items:center;gap:8px} .wa::before{content:"◉";font-size:17px;line-height:1}
 .announcement{background:#b89a62;color:#171714;text-align:center;padding:8px 12px;font-size:10px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
 .trust-strip{max-width:1440px;margin:0 auto;padding:20px clamp(18px,5vw,72px) 4px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .trust-item{display:flex;align-items:center;gap:10px;padding:12px 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
@@ -291,12 +291,12 @@ const CL={Negro:"#1a1a1a",Beige:"#d8c3a0",Blanco:"#f4f1ea",Dorado:"#b8964e",Gris
 const SH={t:"M32 38L48 28Q60 38 72 28L88 38L100 62L88 68L84 62V122H36V62L32 68L20 62Z",z:"M12 104Q12 88 28 86L52 66Q62 84 84 86Q108 88 108 108V116H12Z",b:"M26 62H94L100 126H20Z M44 62V50Q44 34 60 34Q76 34 76 50V62",l:"M22 96H98V114H22Z M26 76H94V94H26Z M30 56H90V74H30Z"};
 function art(k,c1,c2){const f=CL[c1]||"#999",g=CL[c2]||"#ddd";
 return "data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 160'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#f6efe2'/><stop offset='1' stop-color='#e4d6bb'/></linearGradient></defs><rect width='120' height='160' fill='url(#g)'/><path d='${SH[k]}' fill='${f}' stroke='#b8964e' stroke-width='1.5' stroke-linejoin='round' transform='translate(0 8)'/><path d='M30 138H90' stroke='${g}' stroke-width='3' stroke-linecap='round'/><text x='60' y='153' font-family='Georgia' font-size='6' letter-spacing='2' fill='#b8964e' text-anchor='middle'>LINDON STORE</text></svg>`)}
-let WA="";
+let WA="5491138299856";
 const sb=(typeof supabase!=="undefined"&&typeof SUPABASE_URL!=="undefined"&&SUPABASE_URL&&!SUPABASE_URL.includes("TU-"))?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 const KIND={Mujer:"t",Hombre:"t",Niños:"t",Zapatillas:"z",Calzado:"z","Mochilas y bolsos":"b","Blanquería":"l"};
 function map(r){const v=r.variants||[],cs=[...new Set(v.map(x=>x.c))];return {id:r.id,name:r.name,cat:r.category,desc:r.description,price:+r.price,offer:+r.offer_price||0,active:r.active,created_at:r.created_at,imgs:(r.images&&r.images.length)?r.images:[art(KIND[r.category]||"t",cs[0],cs[1]||cs[0])],variants:v}}
 async function pull(){const [p,t]=await Promise.all([sb.from("products").select("*").eq("active",true).order("created_at",{ascending:false}),sb.from("settings").select("*")]);
- if(p.error)throw p.error;products=p.data.map(map);const c={};(t.data||[]).forEach(x=>c[x.key]=x.value);WA=(c.whatsapp||"").replace(/\D/g,"");cfg.settings=c;cfg.banners=[{title:c.banner_title,sub:c.banner_sub,img:c.banner_img}];loaded=true;render()}
+ if(p.error)throw p.error;products=p.data.map(map);const c={};(t.data||[]).forEach(x=>c[x.key]=x.value);WA=(c.whatsapp||"5491138299856").replace(/\D/g,"")||"5491138299856";cfg.settings=c;cfg.banners=[{title:c.banner_title,sub:c.banner_sub,img:c.banner_img}];loaded=true;render()}
 async function init(){render();if(!sb){failed=true;render();return}
  try{await pull();sb.channel("tienda").on("postgres_changes",{event:"*",schema:"public",table:"products"},()=>pull().catch(()=>{})).on("postgres_changes",{event:"*",schema:"public",table:"settings"},()=>pull().catch(()=>{})).subscribe()}catch(e){failed=true;render()}}
 function render(){
