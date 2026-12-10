@@ -328,7 +328,7 @@ function foot(){return `<footer><div class="footer-inner"><div><div class="serif
 function list(){
   let l=products.filter(p=>p.active!==false);
   if(S.cat)l=l.filter(p=>p.cat===S.cat);
-   if(S.audience)l=l.filter(p=>!p.audience||p.audience===S.audience);
+   if(S.audience)l=l.filter(p=>p.audience===S.audience);
   if(S.offers)l=l.filter(p=>p.offer>0&&p.offer<p.price);
   if(S.onlyStock)l=l.filter(p=>stock(p)>0);
   if(S.favoritesOnly)l=l.filter(p=>S.favorites.includes(String(p.id)));
