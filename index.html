@@ -116,6 +116,63 @@ footer{background:#050505;color:#fff;padding:34px clamp(18px,4vw,56px);font-size
 .home-hero:after{content:"LINDON STORE  ·  COMPRAR AHORA  ↗";position:absolute;left:clamp(22px,6vw,84px);top:calc(50% + clamp(52px,8vw,90px));font-family:Arial,sans-serif;font-size:clamp(9px,1.2vw,13px);font-weight:800;letter-spacing:.12em;color:#111;z-index:2;background:transparent}
 .home-hero .hero-3d-model{display:none!important}
 @media(max-width:560px){.home-hero{height:clamp(190px,58vw,280px)}.home-hero .hero-sneaker-photo{width:73%;height:94%;right:-2%}.home-hero:before{left:16px;font-size:clamp(30px,8vw,48px);max-width:46%}.home-hero:after{left:17px;top:calc(50% + 52px);font-size:8px;letter-spacing:.07em}}
+
+/* REFINAMIENTO VISUAL DE PORTADA Y NAVEGACION */
+.home-hero:before{
+ content:"NEW\\A COLLECTION"!important;
+ white-space:pre!important;
+ left:clamp(18px,5vw,70px)!important;
+ top:50%!important;
+ transform:translateY(-50%)!important;
+ max-width:46%!important;
+ font-family:Arial,Helvetica,sans-serif!important;
+ font-size:clamp(36px,6.4vw,74px)!important;
+ line-height:.88!important;
+ letter-spacing:-.065em!important;
+ font-weight:950!important;
+ color:#080808!important;
+}
+.home-hero:after{
+ content:"COMPRAR AHORA  ↗"!important;
+ left:clamp(20px,5.2vw,72px)!important;
+ top:calc(50% + clamp(56px,7.7vw,88px))!important;
+ font-size:clamp(10px,1.15vw,13px)!important;
+ font-weight:850!important;
+ letter-spacing:.13em!important;
+ color:#111!important;
+}
+.category-nav{padding:12px clamp(8px,3vw,38px)!important}
+.category-nav button{font-size:12px!important;letter-spacing:.075em!important;font-weight:850!important;padding:13px 17px!important}
+.head-actions .ic{font-size:28px!important;padding:9px 10px!important;line-height:1!important}
+.ic i{font-size:11px!important;min-width:18px;text-align:center}
+.tools select{font-size:15px!important;font-weight:600!important;min-height:48px!important;padding:12px 14px!important}
+.tools .btn.sm{min-height:46px!important;padding:12px 16px!important;font-size:11px!important;font-weight:850!important;letter-spacing:.075em!important;border-radius:5px!important}
+.sec h2{font-size:clamp(25px,3.2vw,36px)!important;letter-spacing:-.035em!important}
+.fav-btn{width:40px!important;height:40px!important;right:11px!important;top:11px!important;font-size:25px!important;display:grid;place-items:center;box-shadow:0 3px 12px #0002!important}
+.p h3{font-size:14px!important;line-height:1.4!important}
+.pr{font-size:17px!important}
+.tag{font-size:10px!important;padding:6px 9px!important}
+.campaign-card strong{font-size:clamp(18px,2vw,27px)!important}
+.campaign-card small{font-size:12px!important}
+.campaign-card b{font-size:10px!important;padding:10px 14px!important}
+@media(max-width:560px){
+ .home-hero{height:clamp(210px,58vw,280px)!important}
+ .home-hero:before{left:16px!important;max-width:46%!important;font-size:clamp(32px,8.1vw,46px)!important;line-height:.9!important}
+ .home-hero:after{left:17px!important;top:calc(50% + 55px)!important;font-size:9px!important;letter-spacing:.09em!important}
+ .category-nav{padding:9px 7px!important}
+ .category-nav button{min-width:78px!important;padding:13px 10px!important;font-size:10px!important;letter-spacing:.055em!important}
+ .head-actions .ic{font-size:25px!important;padding:7px!important}
+ .tools{gap:8px!important;padding:13px 10px!important}
+ .tools select{font-size:14px!important;min-height:46px!important}
+ .tools .btn.sm{font-size:10px!important;min-height:46px!important;padding:11px 10px!important;letter-spacing:.045em!important}
+ .sec h2{font-size:25px!important;letter-spacing:-.04em!important}
+ .fav-btn{width:38px!important;height:38px!important;font-size:24px!important}
+ .p h3{font-size:12px!important}
+ .pr{font-size:15px!important}
+ .campaign-card strong{font-size:17px!important}
+ .campaign-card small{font-size:10px!important}
+ .campaign-card b{font-size:9px!important}
+}
 </style></head><body><div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
