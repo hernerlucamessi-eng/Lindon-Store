@@ -15,7 +15,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn{background:var(--blk);color:var(--onblk);border:0;padding:12px 18px;letter-spacing:.08em;text-transform:uppercase;font-size:12px;border-radius:2px;cursor:pointer}
 .btn.gold{background:var(--gold);color:#14110d}.btn.line{background:none;color:var(--ink);border:1px solid var(--ink)}.btn.sm{padding:7px 10px}.btn[disabled]{opacity:.4}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--blk);color:var(--onblk);display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
-.logo{display:flex;align-items:center;gap:9px;cursor:pointer}.logo b{display:grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--gold);color:var(--gold);font:600 22px Georgia,serif}
+.logo{display:flex;align-items:center;gap:9px;cursor:pointer}.hamburger{font-size:25px;min-width:42px;text-align:left}.logo{margin-right:auto;margin-left:12px}.logo b{display:grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--gold);color:var(--gold);font:600 22px Georgia,serif}
 .logo span{font:600 19px Georgia,serif;letter-spacing:.28em}.logo small{display:block;color:var(--gold);font:10px Arial;letter-spacing:.6em;margin-top:-2px}
 .ic{background:none;border:0;color:var(--onblk);font-size:20px;position:relative;padding:6px 8px}.ic i{position:absolute;top:0;right:0;background:var(--gold);color:#000;font:700 10px Arial;border-radius:9px;padding:1px 5px;font-style:normal}
 nav{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;scrollbar-width:none}nav button{white-space:nowrap;background:none;border:1px solid var(--line);padding:7px 14px;border-radius:20px;cursor:pointer}nav .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -34,9 +34,20 @@ nav{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;scrollbar-width:none}
 .wa{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;background:#25d366;color:#fff;text-decoration:none;font:700 12px Arial;letter-spacing:.06em;padding:12px 16px;border-radius:30px;box-shadow:0 4px 14px #0005}
 
 /* LINDON STORE — premium responsive storefront */
+.drawer-back{position:fixed;inset:0;background:#0009;z-index:60;display:flex;justify-content:flex-start;backdrop-filter:blur(3px)}
+.drawer{width:min(88vw,390px);height:100%;overflow:auto;background:#f8f7f4;color:#171714;padding:26px 22px calc(24px + env(safe-area-inset-bottom));box-shadow:12px 0 40px #0003;animation:drawerIn .22s ease-out}
+@keyframes drawerIn{from{transform:translateX(-20px);opacity:.6}to{transform:translateX(0);opacity:1}}
+.drawer-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:24px;border-bottom:1px solid #e4dfd5}
+.drawer-top .serif{font-size:27px}.drawer-x{border:0;background:none;font-size:22px;padding:8px}
+.drawer-label{font-size:10px;letter-spacing:.18em;color:#8a806f;font-weight:700;margin:25px 0 10px}
+.drawer-feature{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;width:100%;padding:18px 14px;margin:8px 0;background:#171714;color:#f8f7f4;border:0;border-radius:2px}
+.drawer-feature span{font:600 22px Georgia,serif;letter-spacing:.12em}.drawer-feature small{grid-column:1;color:#c5a873;margin-top:5px;font-size:11px}.drawer-feature b{grid-column:2;grid-row:1/3;font-size:24px;color:#c5a873}
+.drawer-link{width:100%;display:flex;justify-content:space-between;align-items:center;padding:15px 2px;background:none;border:0;border-bottom:1px solid #e4dfd5;text-align:left;font-size:15px}
+.drawer-link b{font-size:20px;color:#b89a62}.drawer-bottom{margin-top:32px;color:#938a7b;font-size:9px;letter-spacing:.16em}
+
 :root{--bg:#f8f7f4;--card:#fff;--ink:#171714;--mut:#77736b;--gold:#b89a62;--beige:#eee9df;--line:#e8e4dc;--blk:#171714;--onblk:#faf8f2}
 body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;background:var(--bg)}
-header{padding:17px clamp(18px,5vw,72px);min-height:76px;box-shadow:0 1px 0 #ffffff12}
+header{padding:17px clamp(18px,5vw,72px);min-height:76px;box-shadow:0 1px 0 #ffffff12}.hamburger{display:block}
 .logo{gap:12px}.logo b{width:39px;height:39px;font-size:25px}.logo span{font-size:21px;letter-spacing:.32em}.logo small{font-size:9px;letter-spacing:.72em}
 .ic{font-size:22px;padding:8px 10px;cursor:pointer}
 .hero{margin:22px auto 0;width:calc(100% - 36px);max-width:1440px;height:clamp(300px,43vw,530px);border-radius:3px;padding:clamp(24px,5vw,70px);background-image:linear-gradient(90deg,#10100ff0 0%,#10100fa8 48%,#10100f12 100%),linear-gradient(135deg,#24211b,#766348);box-shadow:0 14px 36px #1b17100f}
@@ -64,7 +75,7 @@ footer .serif{font-size:27px!important;letter-spacing:.2em;margin-bottom:10px}
 .trust-item b{display:block;color:var(--ink);font-size:10px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.p>div{padding:16px 2px}.p h3{font-size:14px}.trust-strip{gap:22px}.trust-item{justify-content:center;padding:18px}}
 @media(min-width:1050px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}.hero{margin-top:28px}.tools{padding-top:24px}}
-@media(max-width:520px){.announcement{font-size:9px;letter-spacing:.11em}.hero{width:calc(100% - 24px);margin-top:12px;height:330px}.hero h2{max-width:330px}.grid{gap:11px;padding-left:12px;padding-right:12px}.sec{padding-left:16px;padding-right:16px}.trust-strip{padding-left:14px;padding-right:14px;gap:5px}.trust-item{display:block;text-align:center;font-size:8px;line-height:1.45;padding:10px 4px}.trust-item b{font-size:8px}.wa{right:14px;bottom:14px}}
+@media(max-width:520px){header{padding:12px}.logo{margin-left:4px}.announcement{font-size:9px;letter-spacing:.11em}.hero{width:calc(100% - 24px);margin-top:12px;height:330px}.hero h2{max-width:330px}.grid{gap:11px;padding-left:12px;padding-right:12px}.sec{padding-left:16px;padding-right:16px}.trust-strip{padding-left:14px;padding-right:14px;gap:5px}.trust-item{display:block;text-align:center;font-size:8px;line-height:1.45;padding:10px 4px}.trust-item b{font-size:8px}.wa{right:14px;bottom:14px}}
 </style></head><body><div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
@@ -74,7 +85,7 @@ const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ars=n=>"$"+Number(n||0).toLocaleString("es-AR");
 let db=null,user=null,assets=null,admin=false,products=[],orders=[],cfg={wa:"",banners:[]},loaded=false,failed=false;
-let S={view:"shop",cat:"",q:"",sort:"",offers:false,onlyStock:false,cart:[],open:null,sel:{},modal:null,edit:null};
+let S={view:"shop",cat:"",q:"",sort:"",offers:false,onlyStock:false,cart:[],open:null,sel:{},modal:null,edit:null,menu:false};
 const price=p=>p.offer>0&&p.offer<p.price?p.offer:p.price;
 const stock=p=>(p.variants||[]).reduce((a,v)=>a+(+v.n||0),0);
 const img=id=>id||"";
@@ -94,13 +105,14 @@ async function init(){render();if(!sb){failed=true;render();return}
  try{await pull();sb.channel("tienda").on("postgres_changes",{event:"*",schema:"public",table:"products"},()=>pull().catch(()=>{})).on("postgres_changes",{event:"*",schema:"public",table:"settings"},()=>pull().catch(()=>{})).subscribe()}catch(e){failed=true;render()}}
 function render(){
   const m=S.modal,y=window.scrollY;
-  $("#app").innerHTML=`<div class="announcement">ENVÍOS Y NOVEDADES · DESCUBRÍ LINDON STORE</div>`+head()+shop()+foot()+(m?modal():"")+`<a class="wa" href="${waLink("Hola LINDON STORE! Quisiera hacer una consulta.")}" target="_blank" rel="noopener">WhatsApp</a>`;
+  $("#app").innerHTML=`<div class="announcement">ENVÍOS Y NOVEDADES · DESCUBRÍ LINDON STORE</div>`+head()+shop()+foot()+(S.menu?drawer():"")+(m?modal():"")+`<a class="wa" href="${waLink("Hola LINDON STORE! Quisiera hacer una consulta.")}" target="_blank" rel="noopener">WhatsApp</a>`;
   bind();
 }
 const cartN=()=>S.cart.reduce((a,i)=>a+i.q,0);
-function head(){return `<header><div class="logo" data-go="shop"><b>L</b><div><span>LINDON</span><small>STORE</small></div></div><div>
+function head(){return `<header><button class="ic hamburger" data-menu="1" aria-label="Abrir menú">☰</button><div class="logo" data-go="shop"><b>L</b><div><span>LINDON</span><small>STORE</small></div></div><div>
 ${admin?`<button class="ic" data-go="admin" title="Panel">⚙</button>`:""}<button class="ic" data-m="cart" title="Carrito">🛍${cartN()?`<i>${cartN()}</i>`:""}</button></div></header>`}
 function waLink(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
+function drawer(){return `<div class="drawer-back" data-menu-close="1"><aside class="drawer" onclick="event.stopPropagation()"><div class="drawer-top"><div class="serif">Explorá LINDON</div><button class="drawer-x" data-menu-close="1">✕</button></div><p class="drawer-label">COMPRAR POR GÉNERO</p><button class="drawer-feature" data-dcat="Mujer"><span>MUJER</span><small>Ropa, calzado y accesorios</small><b>›</b></button><button class="drawer-feature" data-dcat="Hombre"><span>HOMBRE</span><small>Ropa, calzado y accesorios</small><b>›</b></button><p class="drawer-label">CATEGORÍAS</p>${CATS.filter(x=>x!=="Mujer"&&x!=="Hombre").map(x=>`<button class="drawer-link" data-dcat="${x}">${x}<b>›</b></button>`).join("")}<button class="drawer-link" data-dcat="">Ver toda la tienda <b>›</b></button><div class="drawer-bottom">LINDON STORE · ESTILO PARA TODOS LOS DÍAS</div></aside></div>`;}
 function foot(){return `<footer><div class="serif" style="font-size:20px;color:var(--gold)">LINDON STORE</div>Moda · Calzado · Bolsos · Blanquería<br><br>© ${new Date().getFullYear()} Carolina Lindon</footer>`}
 function list(){
   let l=products.filter(p=>p.active!==false);
@@ -249,7 +261,7 @@ if(!r.ok)throw new Error(data.error||("Error "+r.status+": "+(raw||"Respuesta va
 
 function bind(){
   const A=(sel,fn)=>document.querySelectorAll(sel).forEach(el=>el.onclick=ev=>{if(el.dataset.close&&ev.target!==el)return;ev.stopPropagation();fn(el)});
-  A("[data-go]",e=>{S.view=e.dataset.go;S.edit=null;render();scrollTo(0,0)});
+  A("[data-menu]",()=>{S.menu=true;render()});\n  A("[data-menu-close]",()=>{S.menu=false;render()});\n  A("[data-dcat]",e=>{S.cat=e.dataset.dcat;S.offers=false;S.menu=false;S.q="";render();scrollTo(0,0)});\n  A("[data-go]",e=>{S.view=e.dataset.go;S.edit=null;render();scrollTo(0,0)});
   A("[data-cat]",e=>{S.cat=e.dataset.cat;S.offers=false;render()});
   A("[data-off]",e=>{S.offers=!S.offers||e.dataset.off==="1";render();scrollTo(0,300)});
   A("[data-stk]",()=>{S.onlyStock=!S.onlyStock;render()});
