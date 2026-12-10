@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
---bg:#faf6ef;--card:#fff;--ink:#14110d;--mut:#7a7165;--gold:#b8964e;--beige:#efe6d6;--line:#e2d8c6;--blk:#14110d;--onblk:#f3ead8}
+--bg:#f8f1eb;--card:#fffdfb;--ink:#211a1b;--mut:#796b68;--gold:#b88a72;--beige:#eee1d9;--line:#e5d5cf;--blk:#542536;--onblk:#fff8f3}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e0d0b;--card:#1a1814;--ink:#f3ead8;--mut:#a39a8a;--beige:#24211b;--line:#34302a;--blk:#000;--onblk:#f3ead8}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0e0d0b;--card:#1a1814;--ink:#f3ead8;--mut:#a39a8a;--beige:#24211b;--line:#34302a;--blk:#000;--onblk:#f3ead8}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -157,7 +157,7 @@ footer{padding:0;text-align:left;letter-spacing:.08em}
 .category-tile{min-height:190px;border:0;border-radius:2px;background:linear-gradient(135deg,#27241f,#8c795d);background-size:cover;background-position:center;display:flex;align-items:flex-end;justify-content:space-between;padding:17px;color:white;text-align:left;font-size:14px;font-weight:700;letter-spacing:.14em;cursor:pointer;text-shadow:0 2px 10px #0008}
 .category-tile b{font-size:22px;color:#d7bd91}
 .category-tile:first-child{min-height:240px}
-.instagram-section{display:grid;grid-template-columns:1fr minmax(160px,38%);gap:30px;align-items:center;background:#eeebe4;padding-top:32px;padding-bottom:32px}
+.instagram-section{display:grid;grid-template-columns:1fr minmax(160px,38%);gap:30px;align-items:center;background:#f0e5df;padding-top:32px;padding-bottom:32px}
 .instagram-section p{color:#77736b;font-size:13px;margin:0 0 22px}
 .instagram-section img{width:100%;max-height:280px;object-fit:cover}
 .category-hero{margin-top:20px}
@@ -188,7 +188,7 @@ footer{padding:0;text-align:left;letter-spacing:.08em}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
-const CATS=["Mujer","Hombre","Niños","Zapatillas","Calzado","Mochilas y bolsos","Blanquería"];
+const CATS=["Mujer","Hombre","Unisex","Niños","Zapatillas","Calzado","Mochilas y bolsos","Blanquería"];
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ars=n=>"$"+Number(n||0).toLocaleString("es-AR");
@@ -225,15 +225,16 @@ function drawer(){return `<div class="drawer-back" data-menu-close="1"><aside cl
 const CATEGORY_COVERS={
 "Mujer":"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85",
 "Hombre":"https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=1200&q=85",
+"Unisex":"https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=85",
 "Niños":"https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=1200&q=85",
 "Zapatillas":"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=85",
 "Calzado":"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1200&q=85",
 "Mochilas y bolsos":"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1200&q=85",
 "Blanquería":"https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=85"
 };
-function categoryTiles(){return `<section class="category-showcase"><div class="showcase-heading"><span>EXPLORÁ LINDON</span><h2>Encontrá tu estilo</h2></div><div class="category-grid">${CATS.map(cat=>{const p=products.find(x=>x.cat===cat&&x.imgs&&x.imgs[0]);const key=({"Mujer":"mujer","Hombre":"hombre","Niños":"ninos","Zapatillas":"zapatillas","Calzado":"calzado","Mochilas y bolsos":"mochilas","Blanquería":"blanqueria"})[cat];const cover=cfg.settings?.["cover_"+key+"_img"]||CATEGORY_COVERS[cat]||p?.imgs?.[0];const photo=cover?`style="background-image:linear-gradient(0deg,#000b,transparent 78%),url(${esc(cover)})"`:"";return `<button class="category-tile" data-cat="${esc(cat)}" ${photo}><span>${esc(cat.toUpperCase())}</span><b>↗</b></button>`}).join("")}</div></section>`}
+function categoryTiles(){return `<section class="category-showcase"><div class="showcase-heading"><span>EXPLORÁ LINDON</span><h2>Encontrá tu estilo</h2></div><div class="category-grid">${CATS.map(cat=>{const p=products.find(x=>x.cat===cat&&x.imgs&&x.imgs[0]);const key=({"Mujer":"mujer","Hombre":"hombre","Unisex":"unisex","Niños":"ninos","Zapatillas":"zapatillas","Calzado":"calzado","Mochilas y bolsos":"mochilas","Blanquería":"blanqueria"})[cat];const cover=cfg.settings?.["cover_"+key+"_img"]||CATEGORY_COVERS[cat]||p?.imgs?.[0];const photo=cover?`style="background-image:linear-gradient(0deg,#000b,transparent 78%),url(${esc(cover)})"`:"";return `<button class="category-tile" data-cat="${esc(cat)}" ${photo}><span>${esc(cat.toUpperCase())}</span><b>↗</b></button>`}).join("")}</div></section>`}
 function instagramSection(){const url=cfg.settings?.instagram_url,imgUrl=cfg.settings?.instagram_img;if(!url)return "";return `<section class="instagram-section"><div><span>SEGUINOS</span><h2>También estamos en Instagram</h2><p>Descubrí novedades, ingresos y productos destacados.</p><a class="btn gold" href="${esc(url)}" target="_blank" rel="noopener">VISITAR INSTAGRAM ↗</a></div>${imgUrl?`<img src="${esc(imgUrl)}" alt="LINDON STORE en Instagram">`:""}</section>`}
-function foot(){return `<footer><div class="footer-inner"><div><div class="serif footer-brand">LINDON STORE<span>.</span></div><p>ESTILO QUE TE ACOMPAÑA.</p></div><div class="footer-links">MUJER　·　HOMBRE　·　NIÑOS<br>CALZADO　·　ACCESORIOS　·　HOGAR</div><div class="footer-copy">© ${new Date().getFullYear()} LINDON STORE · TODOS LOS DERECHOS RESERVADOS</div></div></footer>`}
+function foot(){return `<footer><div class="footer-inner"><div><div class="serif footer-brand">LINDON STORE<span>.</span></div><p>ESTILO QUE TE ACOMPAÑA.</p></div><div class="footer-links">MUJER　·　HOMBRE　·　UNISEX　·　NIÑOS<br>CALZADO　·　ACCESORIOS　·　HOGAR</div><div class="footer-copy">© ${new Date().getFullYear()} LINDON STORE · TODOS LOS DERECHOS RESERVADOS</div></div></footer>`}
 function list(){
   let l=products.filter(p=>p.active!==false);
   if(S.cat)l=l.filter(p=>p.cat===S.cat);
