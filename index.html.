@@ -234,4 +234,4 @@ function bind(){
   const w=$(".wa");if(w&&!WA)w.onclick=e=>{e.preventDefault();alert("WhatsApp aún no configurado")};
 }
 init();
-</script></body></html>
+</script></body></html> 
