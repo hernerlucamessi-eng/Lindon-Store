@@ -110,8 +110,8 @@ footer{background:#050505;color:#fff;padding:34px clamp(18px,4vw,56px);font-size
 
 /* PORTADA CORREGIDA — FOTO ORIGINAL NEW BALANCE 530 */
 .home-hero{height:clamp(230px,38vw,430px);display:block;padding:0;background:#fff;position:relative;overflow:hidden;border-bottom:1px solid #e8e8e8}
-.home-hero .hero-sneaker-photo{position:absolute;right:0;top:50%;width:72%;height:96%;object-fit:contain;object-position:center;transform:translateY(-50%);animation:sneakerFloat 4.5s ease-in-out infinite;z-index:1}
-@keyframes sneakerFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.home-hero .hero-sneaker-photo{position:absolute;right:0;top:50%;width:72%;height:96%;object-fit:contain;object-position:center;transform-origin:center;transform:translateY(-50%) perspective(900px) rotateY(0deg);animation:sneakerTurn 8s linear infinite;z-index:1;backface-visibility:visible}
+@keyframes sneakerTurn{0%{transform:translateY(-50%) perspective(900px) rotateY(0deg)}25%{transform:translateY(-50%) perspective(900px) rotateY(90deg)}50%{transform:translateY(-50%) perspective(900px) rotateY(180deg)}75%{transform:translateY(-50%) perspective(900px) rotateY(270deg)}100%{transform:translateY(-50%) perspective(900px) rotateY(360deg)}}
 .home-hero:before{content:"NEW\\A COLLECTION";white-space:pre;position:absolute;left:clamp(20px,6vw,82px);top:50%;transform:translateY(-50%);font-family:Arial,sans-serif;font-size:clamp(34px,6.5vw,76px);line-height:.88;letter-spacing:-.06em;font-weight:950;color:#080808;max-width:48%;z-index:2}
 .home-hero:after{content:"LINDON STORE  ·  COMPRAR AHORA  ↗";position:absolute;left:clamp(22px,6vw,84px);top:calc(50% + clamp(52px,8vw,90px));font-family:Arial,sans-serif;font-size:clamp(9px,1.2vw,13px);font-weight:800;letter-spacing:.12em;color:#111;z-index:2;background:transparent}
 .home-hero .hero-3d-model{display:none!important}
