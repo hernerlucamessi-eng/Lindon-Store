@@ -300,7 +300,7 @@ return "data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.
 let WA="5491138299856";
 const sb=(typeof supabase!=="undefined"&&typeof SUPABASE_URL!=="undefined"&&SUPABASE_URL&&!SUPABASE_URL.includes("TU-"))?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 const KIND={Mujer:"t",Hombre:"t",Niños:"t",Zapatillas:"z",Calzado:"z","Mochilas y bolsos":"b","Blanquería":"l"};
-function map(r){const v=r.variants||[],cs=[...new Set(v.map(x=>x.c))],parts=String(r.category||"").split("::");return {id:r.id,name:r.name,cat:parts[0],audience:parts[1]||"",desc:r.description,price:+r.price,offer:+r.offer_price||0,active:r.active,created_at:r.created_at,imgs:(r.images&&r.images.length)?r.images:[art(KIND[parts[0]]||"t",cs[0],cs[1]||cs[0])],variants:v}}
+function map(r){const v=r.variants||[],cs=[...new Set(v.map(x=>x.c))],parts=String(r.category||"").split("::");return {id:r.id,name:r.name,cat:parts[0],audience:r.audience||parts[1]||"",desc:r.description,price:+r.price,offer:+r.offer_price||0,active:r.active,created_at:r.created_at,imgs:(r.images&&r.images.length)?r.images:[art(KIND[parts[0]]||"t",cs[0],cs[1]||cs[0])],variants:v}}
 async function pull(){const [p,t]=await Promise.all([sb.from("products").select("*").eq("active",true).order("created_at",{ascending:false}),sb.from("settings").select("*")]);
  if(p.error)throw p.error;products=p.data.map(map);const c={};(t.data||[]).forEach(x=>c[x.key]=x.value);WA=(c.whatsapp||"5491138299856").replace(/\D/g,"")||"5491138299856";cfg.settings=c;cfg.banners=[{title:c.banner_title,sub:c.banner_sub,img:c.banner_img}];loaded=true;render()}
 async function init(){render();if(!sb){failed=true;render();return}
