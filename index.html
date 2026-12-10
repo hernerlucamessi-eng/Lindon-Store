@@ -267,6 +267,10 @@ footer{background:#211a1c!important;color:#fffaf7!important}
 .category-heading span{font-size:10px;letter-spacing:.2em;color:#78152a;font-weight:800}
 .category-heading h2{font:800 38px Arial,sans-serif;color:#171416;margin:7px 0}
 .category-heading p{color:#746a6b;margin:0}
+ .audience-filter{max-width:1500px;margin:14px auto 8px;padding:0 22px;display:flex;gap:9px;flex-wrap:wrap}
+ .audience-filter button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:30px;padding:10px 18px;font-weight:700;font-size:13px;cursor:pointer}
+ .audience-filter button.on{background:#570d20;color:#fff;border-color:#570d20}
+ @media(max-width:700px){.audience-filter{padding:0 14px;gap:7px}.audience-filter button{padding:9px 14px;font-size:12px}}
 .announcement{background:#570d20!important;color:#fff!important}
 footer{background:#211a1c!important}
 @media(max-width:1100px){.category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.category-tile,.category-tile:first-child{min-height:220px!important}.main-header{grid-template-columns:150px 1fr 150px;gap:12px}.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
@@ -281,7 +285,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const ars=n=>"$"+Number(n||0).toLocaleString("es-AR");
 let db=null,user=null,assets=null,admin=false,products=[],orders=[],cfg={wa:"",banners:[]},loaded=false,failed=false;
 const loadFavorites=()=>{try{return JSON.parse(localStorage.getItem("lindon_favorites")||"[]")}catch(e){return []}};
-let S={view:"shop",cat:"",q:"",sort:"",offers:false,onlyStock:false,favoritesOnly:false,favorites:loadFavorites(),cart:[],open:null,sel:{},modal:null,edit:null,menu:false,galleryIndex:0};
+let S={view:"shop",cat:"",audience:"",q:"",sort:"",offers:false,onlyStock:false,favoritesOnly:false,favorites:loadFavorites(),cart:[],open:null,sel:{},modal:null,edit:null,menu:false,galleryIndex:0};
 const price=p=>p.offer>0&&p.offer<p.price?p.offer:p.price;
 const stock=p=>(p.variants||[]).reduce((a,v)=>a+(+v.n||0),0);
 const img=id=>id||"";
@@ -294,7 +298,7 @@ return "data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.
 let WA="5491138299856";
 const sb=(typeof supabase!=="undefined"&&typeof SUPABASE_URL!=="undefined"&&SUPABASE_URL&&!SUPABASE_URL.includes("TU-"))?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 const KIND={Mujer:"t",Hombre:"t",Niños:"t",Zapatillas:"z",Calzado:"z","Mochilas y bolsos":"b","Blanquería":"l"};
-function map(r){const v=r.variants||[],cs=[...new Set(v.map(x=>x.c))];return {id:r.id,name:r.name,cat:r.category,desc:r.description,price:+r.price,offer:+r.offer_price||0,active:r.active,created_at:r.created_at,imgs:(r.images&&r.images.length)?r.images:[art(KIND[r.category]||"t",cs[0],cs[1]||cs[0])],variants:v}}
+function map(r){const v=r.variants||[],cs=[...new Set(v.map(x=>x.c))],parts=String(r.category||"").split("::");return {id:r.id,name:r.name,cat:parts[0],audience:parts[1]||"",desc:r.description,price:+r.price,offer:+r.offer_price||0,active:r.active,created_at:r.created_at,imgs:(r.images&&r.images.length)?r.images:[art(KIND[parts[0]]||"t",cs[0],cs[1]||cs[0])],variants:v}}
 async function pull(){const [p,t]=await Promise.all([sb.from("products").select("*").eq("active",true).order("created_at",{ascending:false}),sb.from("settings").select("*")]);
  if(p.error)throw p.error;products=p.data.map(map);const c={};(t.data||[]).forEach(x=>c[x.key]=x.value);WA=(c.whatsapp||"5491138299856").replace(/\D/g,"")||"5491138299856";cfg.settings=c;cfg.banners=[{title:c.banner_title,sub:c.banner_sub,img:c.banner_img}];loaded=true;render()}
 async function init(){render();if(!sb){failed=true;render();return}
@@ -324,10 +328,11 @@ function foot(){return `<footer><div class="footer-inner"><div><div class="serif
 function list(){
   let l=products.filter(p=>p.active!==false);
   if(S.cat)l=l.filter(p=>p.cat===S.cat);
+   if(S.audience)l=l.filter(p=>!p.audience||p.audience===S.audience);
   if(S.offers)l=l.filter(p=>p.offer>0&&p.offer<p.price);
   if(S.onlyStock)l=l.filter(p=>stock(p)>0);
   if(S.favoritesOnly)l=l.filter(p=>S.favorites.includes(String(p.id)));
-  if(S.q){const q=S.q.toLowerCase();l=l.filter(p=>(p.name+" "+(p.desc||"")+" "+p.cat).toLowerCase().includes(q))}
+  if(S.q){const q=S.q.toLowerCase();l=l.filter(p=>(p.name+" "+(p.desc||"")+" "+p.cat+" "+(p.audience||"")).toLowerCase().includes(q))}
   if(S.sort==="a")l.sort((a,b)=>price(a)-price(b));if(S.sort==="d")l.sort((a,b)=>price(b)-price(a));
   return l;
 }
@@ -344,7 +349,9 @@ function shop(){
  const key=({"Mujer":"mujer","Hombre":"hombre","Niños":"ninos","Zapatillas":"zapatillas","Calzado":"calzado","Mochilas y bolsos":"mochilas","Blanquería":"blanqueria"})[S.cat]||"";
  const cover=key?{title:cfg.settings?.["cover_"+key+"_title"]||S.cat,sub:cfg.settings?.["cover_"+key+"_sub"]||"Descubrí la colección"}:null;
  const catHero=cover?`<div class="category-heading"><span>LINDON STORE · COLECCIÓN</span><h2>${esc(cover.title)}</h2><p>${esc(cover.sub)}</p></div>`:"";
- return `<nav class="category-nav"><button class="${!S.cat?"on":""}" data-cat="">Todo</button>${CATS.map(c=>`<button class="${S.cat===c?"on":""}" data-cat="${c}">${c}</button>`).join("")}</nav>${home?categoryTiles():catHero}
+  const audienceCats=["Zapatillas","Calzado","Mochilas y bolsos"];
+  const audienceBar=S.cat&&audienceCats.includes(S.cat)?`<div class="audience-filter"><button class="${!S.audience?"on":""}" data-audience="">Todos</button>${["Mujer","Hombre","Niños","Unisex"].map(a=>`<button class="${S.audience===a?"on":""}" data-audience="${a}">${a}</button>`).join("")}</div>`:"";
+ return `<nav class="category-nav"><button class="${!S.cat?"on":""}" data-cat="">Todo</button>${CATS.map(c=>`<button class="${S.cat===c?"on":""}" data-cat="${c}">${c}</button>`).join("")}</nav>${home?categoryTiles():catHero}${audienceBar}
  ${home?`<div class="trust-strip"><div>🚚 <b>Envíos a todo el país</b></div><div>▣ <b>Pagá como quieras</b></div><div>✓ <b>Compra segura</b></div><div>♧ <b>Atención personalizada</b></div><div>☆ <b>Productos de calidad</b></div></div>`:""}
  <div class="tools"><select id="sort"><option value="">Ordenar</option><option value="a" ${S.sort==="a"?"selected":""}>Menor precio</option><option value="d" ${S.sort==="d"?"selected":""}>Mayor precio</option></select><button class="btn sm ${S.offers?"gold":"line"}" data-off="2">Ofertas</button><button class="btn sm ${S.onlyStock?"gold":"line"}" data-stk="1">Con stock</button><button class="btn sm ${S.favoritesOnly?"gold":"line"}" data-favs="1">♡ Favoritos</button></div>
  ${home?`<section class="featured-layout"><div class="campaign-tile"><span>LINDON STORE</span><h2>MODA PARA TODOS</h2><p>VESTITE COMO TE GUSTA</p><button class="btn" data-cat="">Comprar ahora ↗</button></div><div class="featured-area"><div class="featured-title"><h2>MÁS ELEGIDOS</h2><button class="btn sm" data-cat="">Ver todos →</button></div>${featured.length?`<div class="grid featured-grid">${featured.map(card).join("")}</div>`:`<p class="muted">Elegí productos destacados desde el panel para mostrarlos acá.</p>`}</div></section>${offers.length?`<div class="sec"><h2>Ofertas</h2></div><div class="grid">${offers.map(card).join("")}</div>`:""}${instagramSection()}`:""}
@@ -475,9 +482,10 @@ function bind(){
   const A=(sel,fn)=>document.querySelectorAll(sel).forEach(el=>el.onclick=ev=>{if(el.dataset.close&&ev.target!==el)return;ev.stopPropagation();fn(el)});
   A("[data-menu]",()=>{S.menu=true;render()});
   A("[data-menu-close]",()=>{S.menu=false;render()});
-  A("[data-dcat]",e=>{S.cat=e.dataset.dcat;S.offers=false;S.menu=false;S.q="";render();scrollTo(0,0)});
+  A("[data-dcat]",e=>{S.cat=e.dataset.dcat;S.audience="";S.offers=false;S.menu=false;S.q="";render();scrollTo(0,0)});
   A("[data-go]",e=>{S.view=e.dataset.go;S.edit=null;render();scrollTo(0,0)});
-  A("[data-cat]",e=>{S.cat=e.dataset.cat;S.offers=false;render()});
+  A("[data-cat]",e=>{S.cat=e.dataset.cat;S.audience="";S.offers=false;render()});
+   A("[data-audience]",e=>{S.audience=e.dataset.audience;render()});
   A("[data-off]",e=>{S.offers=!S.offers||e.dataset.off==="1";render();scrollTo(0,300)});
   A("[data-stk]",()=>{S.onlyStock=!S.onlyStock;render()});
   A("[data-favs]",()=>{S.favoritesOnly=!S.favoritesOnly;S.cat="";S.offers=false;render()});
