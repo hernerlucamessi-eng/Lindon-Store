@@ -24,7 +24,7 @@ nav{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;scrollbar-width:none}
 .tools{display:flex;gap:8px;padding:12px 14px}.tools input,.tools select,.f input,.f select,.f textarea{width:100%;padding:11px;border:1px solid var(--line);background:var(--card);border-radius:2px}
 .sec{padding:6px 14px}.sec h2{font-size:26px;margin:10px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 20px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
-.p{background:var(--card);cursor:pointer;position:relative;border:1px solid var(--line)}.p img,.ph{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--beige)}.ph{display:grid;place-items:center;color:var(--mut)}
+.p{background:var(--card);cursor:pointer;position:relative;border:1px solid var(--line)}.fav-btn{position:absolute;z-index:3;right:10px;top:10px;width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#171714;font-size:20px;box-shadow:0 2px 10px #0002;cursor:pointer}.fav-btn.on{color:#b23a48}.p img,.ph{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--beige)}.ph{display:grid;place-items:center;color:var(--mut)}
 .p div{padding:9px}.p h3{font:500 14px Arial}.pr{font-weight:700}.old{color:var(--mut);text-decoration:line-through;font-weight:400;margin-left:5px;font-size:13px}
 .tag{position:absolute;top:8px;left:8px;background:var(--gold);color:#000;font:700 10px Arial;letter-spacing:.1em;padding:3px 7px}.tag.k{background:#000;color:#fff;left:auto;right:8px}
 .modal{position:fixed;inset:0;background:#000a;z-index:40;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:16px;border-radius:14px 14px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
@@ -193,7 +193,8 @@ const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ars=n=>"$"+Number(n||0).toLocaleString("es-AR");
 let db=null,user=null,assets=null,admin=false,products=[],orders=[],cfg={wa:"",banners:[]},loaded=false,failed=false;
-let S={view:"shop",cat:"",q:"",sort:"",offers:false,onlyStock:false,cart:[],open:null,sel:{},modal:null,edit:null,menu:false,galleryIndex:0};
+const loadFavorites=()=>{try{return JSON.parse(localStorage.getItem("lindon_favorites")||"[]")}catch(e){return []}};
+let S={view:"shop",cat:"",q:"",sort:"",offers:false,onlyStock:false,favoritesOnly:false,favorites:loadFavorites(),cart:[],open:null,sel:{},modal:null,edit:null,menu:false,galleryIndex:0};
 const price=p=>p.offer>0&&p.offer<p.price?p.offer:p.price;
 const stock=p=>(p.variants||[]).reduce((a,v)=>a+(+v.n||0),0);
 const img=id=>id||"";
@@ -218,7 +219,7 @@ function render(){
 }
 const cartN=()=>S.cart.reduce((a,i)=>a+i.q,0);
 function head(){return `<header><button class="ic hamburger" data-menu="1" aria-label="Abrir menú">☰</button><div class="logo" data-go="shop"><b>L</b><div><span>LINDON</span><small>STORE</small></div></div><div>
-${admin?`<button class="ic" data-go="admin" title="Panel">⚙</button>`:""}<button class="ic" data-m="cart" title="Carrito">🛍${cartN()?`<i>${cartN()}</i>`:""}</button></div></header>`}
+${admin?`<button class="ic" data-go="admin" title="Panel">⚙</button>`:""}<button class="ic" data-favs="1" title="Favoritos">♡${S.favorites.length?`<i>${S.favorites.length}</i>`:""}</button><button class="ic" data-m="cart" title="Carrito">🛍${cartN()?`<i>${cartN()}</i>`:""}</button></div></header>`}
 function waLink(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
 function drawer(){return `<div class="drawer-back" data-menu-close="1"><aside class="drawer" onclick="event.stopPropagation()"><div class="drawer-top"><div class="serif">Explorá LINDON</div><button class="drawer-x" data-menu-close="1">✕</button></div><p class="drawer-label">COMPRAR POR GÉNERO</p><button class="drawer-feature" data-dcat="Mujer"><span>MUJER</span><small>Ropa, calzado y accesorios</small><b>›</b></button><button class="drawer-feature" data-dcat="Hombre"><span>HOMBRE</span><small>Ropa, calzado y accesorios</small><b>›</b></button><p class="drawer-label">CATEGORÍAS</p>${CATS.filter(x=>x!=="Mujer"&&x!=="Hombre").map(x=>`<button class="drawer-link" data-dcat="${x}">${x}<b>›</b></button>`).join("")}<button class="drawer-link" data-dcat="">Ver toda la tienda <b>›</b></button><div class="drawer-bottom">LINDON STORE · ESTILO PARA TODOS LOS DÍAS</div></aside></div>`;}
 const CATEGORY_COVERS={
@@ -238,25 +239,28 @@ function list(){
   if(S.cat)l=l.filter(p=>p.cat===S.cat);
   if(S.offers)l=l.filter(p=>p.offer>0&&p.offer<p.price);
   if(S.onlyStock)l=l.filter(p=>stock(p)>0);
+  if(S.favoritesOnly)l=l.filter(p=>S.favorites.includes(String(p.id)));
   if(S.q){const q=S.q.toLowerCase();l=l.filter(p=>(p.name+" "+(p.desc||"")+" "+p.cat).toLowerCase().includes(q))}
   if(S.sort==="a")l.sort((a,b)=>price(a)-price(b));if(S.sort==="d")l.sort((a,b)=>price(b)-price(a));
   return l;
 }
 function card(p){const o=p.offer>0&&p.offer<p.price,s=stock(p),fresh=p.created_at&&(Date.now()-new Date(p.created_at).getTime())<14*86400000;
-return `<div class="p" data-p="${p.id}">${(p.imgs||[])[0]?`<img loading="lazy" src="${img(p.imgs[0])}" alt="${esc(p.name)}">`:`<div class="ph">Sin foto</div>`}
+return `<div class="p" data-p="${p.id}"><button class="fav-btn ${S.favorites.includes(String(p.id))?"on":""}" data-fav="${p.id}" aria-label="Guardar en favoritos">${S.favorites.includes(String(p.id))?"♥":"♡"}</button>${(p.imgs||[])[0]?`<img loading="lazy" src="${img(p.imgs[0])}" alt="${esc(p.name)}">`:`<div class="ph">Sin foto</div>`}
 ${o?`<span class="tag">OFERTA -${Math.round(100-p.offer/p.price*100)}%</span>`:fresh?`<span class="tag">NUEVO</span>`:""}${s<=0?`<span class="tag k">AGOTADO</span>`:s<=3?`<span class="tag k">ÚLTIMAS ${s}</span>`:""}
 <div><h3>${esc(p.name)}</h3><span class="pr">${ars(price(p))}</span>${o?`<span class="old">${ars(p.price)}</span>`:""}</div></div>`}
 function shop(){
   if(failed&&!loaded)return `<div class="sec"><h2>Catálogo no disponible</h2><p class="muted">No se pudo conectar con la base de datos. Intentá de nuevo en unos minutos.</p></div>`;
-  const b=(cfg.banners||[])[0]||{},l=list(),home=!S.cat&&!S.q&&!S.offers;
+  const b=(cfg.banners||[])[0]||{},l=list(),home=!S.cat&&!S.q&&!S.offers&&!S.favoritesOnly;
+  let featuredIds=[];try{featuredIds=JSON.parse(cfg.settings?.featured_products||"[]").map(String)}catch(e){}
+  const featured=featuredIds.map(id=>products.find(p=>String(p.id)===id)).filter(p=>p&&p.active!==false).slice(0,8);
   const offers=products.filter(p=>p.active!==false&&p.offer>0&&p.offer<p.price).slice(0,8);
   const key=({"Mujer":"mujer","Hombre":"hombre","Niños":"ninos","Zapatillas":"zapatillas","Calzado":"calzado","Mochilas y bolsos":"mochilas","Blanquería":"blanqueria"})[S.cat]||"";
   const cover=key?{title:cfg.settings?.["cover_"+key+"_title"]||S.cat,sub:cfg.settings?.["cover_"+key+"_sub"]||"Descubrí la colección",img:cfg.settings?.["cover_"+key+"_img"]||((products.find(p=>p.cat===S.cat&&p.imgs?.[0])||{}).imgs||[])[0]||CATEGORY_COVERS[S.cat]}:null;
   const catHero=cover?`<div class="hero category-hero" ${cover.img?`style="background-image:linear-gradient(90deg,rgba(13,13,12,.97),rgba(13,13,12,.78) 48%,rgba(13,13,12,.18)),url(${esc(cover.img)})"`:""}><div class="hero-copy"><span class="hero-kicker">LINDON STORE · COLECCIÓN</span><h2>${esc(cover.title)}</h2><p class="hero-sub">${esc(cover.sub)}</p><div class="hero-actions"><button class="btn gold" data-cat="">VER TODA LA TIENDA ↗</button></div></div></div>`:"";
-  return `${home?`<div class="hero" ${b.img?`style="background-image:linear-gradient(90deg,rgba(13,13,12,.96) 0%,rgba(13,13,12,.84) 42%,rgba(13,13,12,.24) 100%),url(${img(b.img)})"`:""}><div class="hero-copy"><span class="hero-kicker">LINDON STORE · NUEVA COLECCIÓN</span><h2>${esc(b.title||"Tu estilo.\nTu mundo.")}</h2><p class="hero-sub">${esc(b.sub||"MODA, CALZADO Y DETALLES PARA CADA MOMENTO")}</p><div class="hero-actions"><button class="btn gold" data-cat="">EXPLORAR COLECCIÓN <span>↗</span></button><button class="hero-text-link" data-off="1">VER OFERTAS</button></div></div><div class="hero-mark">L<span>.</span></div></div><div class="trust-strip"><div class="trust-item">✦ <span><b>Selección especial</b>Productos elegidos</span></div><div class="trust-item">◇ <span><b>Compra simple</b>Pagá online de forma segura</span></div><div class="trust-item">↗ <span><b>Atención directa</b>Estamos para ayudarte</span></div></div>${categoryTiles()}${instagramSection()}`:""}${!home?catHero:""}
+  return `${home?`<div class="hero" ${b.img?`style="background-image:linear-gradient(90deg,rgba(13,13,12,.96) 0%,rgba(13,13,12,.84) 42%,rgba(13,13,12,.24) 100%),url(${img(b.img)})"`:""}><div class="hero-copy"><span class="hero-kicker">LINDON STORE · NUEVA COLECCIÓN</span><h2>${esc(b.title||"Tu estilo.\nTu mundo.")}</h2><p class="hero-sub">${esc(b.sub||"MODA, CALZADO Y DETALLES PARA CADA MOMENTO")}</p><div class="hero-actions"><button class="btn gold" data-cat="">EXPLORAR COLECCIÓN <span>↗</span></button><button class="hero-text-link" data-off="1">VER OFERTAS</button></div></div><div class="hero-mark">L<span>.</span></div></div><div class="trust-strip"><div class="trust-item">✦ <span><b>Selección especial</b>Productos elegidos</span></div><div class="trust-item">◇ <span><b>Compra simple</b>Pagá online de forma segura</span></div><div class="trust-item">↗ <span><b>Atención directa</b>Estamos para ayudarte</span></div></div>${categoryTiles()}${featured.length?`<section class="sec"><h2>Más elegidos</h2><p class="muted">Selección especial de LINDON STORE</p></section><div class="grid">${featured.map(card).join("")}</div>`:""}${instagramSection()}`:""}${!home?catHero:""}
 <nav><button class="${!S.cat?"on":""}" data-cat="">Todo</button>${CATS.map(c=>`<button class="${S.cat===c?"on":""}" data-cat="${c}">${c}</button>`).join("")}</nav>
 <div class="tools"><input id="q" type="search" placeholder="Buscar productos…" value="${esc(S.q)}"><select id="sort"><option value="">Orden</option><option value="a" ${S.sort==="a"?"selected":""}>Menor precio</option><option value="d" ${S.sort==="d"?"selected":""}>Mayor precio</option></select></div>
-<div class="tools" style="padding-top:0"><button class="btn sm ${S.offers?"gold":"line"}" data-off="2">Ofertas</button><button class="btn sm ${S.onlyStock?"gold":"line"}" data-stk="1">Con stock</button></div>
+<div class="tools" style="padding-top:0"><button class="btn sm ${S.offers?"gold":"line"}" data-off="2">Ofertas</button><button class="btn sm ${S.onlyStock?"gold":"line"}" data-stk="1">Con stock</button><button class="btn sm ${S.favoritesOnly?"gold":"line"}" data-favs="1">♡ Favoritos</button></div>
 ${home&&offers.length?`<div class="sec"><h2>Ofertas</h2></div><div class="grid">${offers.map(card).join("")}</div>`:""}
 <div class="sec"><h2>${S.offers?"Ofertas":S.cat||"Catálogo"}</h2></div>
 ${!loaded?`<p class="sec muted">Cargando…</p>`:l.length?`<div class="grid">${l.map(card).join("")}</div>`:`<p class="sec muted">No hay productos para mostrar${products.length?"":". Cargá productos desde el panel."}</p>`}`;
@@ -390,6 +394,8 @@ function bind(){
   A("[data-cat]",e=>{S.cat=e.dataset.cat;S.offers=false;render()});
   A("[data-off]",e=>{S.offers=!S.offers||e.dataset.off==="1";render();scrollTo(0,300)});
   A("[data-stk]",()=>{S.onlyStock=!S.onlyStock;render()});
+  A("[data-favs]",()=>{S.favoritesOnly=!S.favoritesOnly;S.cat="";S.offers=false;render()});
+  A("[data-fav]",e=>{const id=String(e.dataset.fav);S.favorites=S.favorites.includes(id)?S.favorites.filter(x=>x!==id):[...S.favorites,id];localStorage.setItem("lindon_favorites",JSON.stringify(S.favorites));render()});
   A("[data-p]",e=>{S.modal=e.dataset.p;S.sel={};S.galleryIndex=0;render()});
   A("[data-gallery]",e=>{S.galleryIndex=+e.dataset.gallery;render()});
   A("[data-m]",e=>{S.modal=e.dataset.m;render()});
