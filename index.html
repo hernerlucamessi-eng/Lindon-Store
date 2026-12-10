@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>LINDON STORE</title>
-<meta name="claude:search" content="Tienda online LINDON STORE: indumentaria de hombre y mujer, zapatillas, calzado, mochilas, bolsos y blanquería con carrito, ofertas y pedidos por WhatsApp. Catálogo de demostración, estética negro, beige y dorado.">
+<meta name="claude:search" content="Tienda online LINDON STORE: indumentaria de mujer, hombre y niños, zapatillas, calzado, mochilas, bolsos y blanquería con carrito, ofertas y pedidos por WhatsApp. Catálogo de demostración, estética negro, beige y dorado.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
@@ -76,11 +76,57 @@ footer .serif{font-size:27px!important;letter-spacing:.2em;margin-bottom:10px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.p>div{padding:16px 2px}.p h3{font-size:14px}.trust-strip{gap:22px}.trust-item{justify-content:center;padding:18px}}
 @media(min-width:1050px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}.hero{margin-top:28px}.tools{padding-top:24px}}
 @media(max-width:520px){header{padding:12px}.logo{margin-left:4px}.announcement{font-size:9px;letter-spacing:.11em}.hero{width:calc(100% - 24px);margin-top:12px;height:330px}.hero h2{max-width:330px}.grid{gap:11px;padding-left:12px;padding-right:12px}.sec{padding-left:16px;padding-right:16px}.trust-strip{padding-left:14px;padding-right:14px;gap:5px}.trust-item{display:block;text-align:center;font-size:8px;line-height:1.45;padding:10px 4px}.trust-item b{font-size:8px}.wa{right:14px;bottom:14px}}
+
+/* Signature redesign — LINDON STORE */
+:root{--gold:#c6a66e;--bg:#f5f3ee;--ink:#171714;--line:#e5e0d6}
+.announcement{padding:10px 14px;background:#c6a66e;letter-spacing:.22em;font-size:9px}
+header{min-height:82px;padding-inline:clamp(18px,6vw,90px)}
+.logo b{border:1px solid #c6a66e;background:#c6a66e;color:#171714}
+.logo span{font-size:23px;letter-spacing:.38em}
+.hero{isolation:isolate;min-height:390px;height:clamp(390px,51vw,650px);margin-top:24px;background-color:#24221d;background-image:linear-gradient(90deg,rgba(12,12,11,.94),rgba(12,12,11,.72) 43%,rgba(12,12,11,.08)),radial-gradient(ellipse at 78% 38%,#9c8258 0%,#51432e 25%,#28251f 56%,#171714 100%);padding:clamp(28px,7vw,100px);display:flex;justify-content:center;align-items:flex-start;border-radius:0;box-shadow:0 24px 65px #17171420}
+.hero::before{content:"";position:absolute;z-index:0;inset:18px;border:1px solid #c6a66e55;pointer-events:none}
+.hero::after{background:linear-gradient(90deg,#10100f40,transparent 75%);z-index:0}
+.hero-copy{position:relative;z-index:2;max-width:690px;margin-right:auto}
+.hero-kicker{display:inline-block;color:#d7bd8b;font-size:10px;letter-spacing:.28em;font-weight:700;margin-bottom:25px}
+.hero h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(58px,9vw,112px);font-weight:500;line-height:.82;letter-spacing:-.045em;white-space:pre-line;max-width:700px;margin:0 0 26px}
+.hero-sub{font-size:10px!important;letter-spacing:.2em!important;line-height:1.8;color:#e5d9c3!important;max-width:390px;margin:0 0 28px!important}
+.hero-actions{display:flex;align-items:center;gap:25px;flex-wrap:wrap}
+.hero-actions .btn{padding:16px 22px;letter-spacing:.14em;font-size:10px}
+.hero-actions .btn span{font-size:16px;margin-left:15px}
+.hero-text-link{border:0;border-bottom:1px solid #c6a66e;background:none;color:#f7f2e8;padding:10px 0;font-size:10px;letter-spacing:.18em}
+.hero-mark{position:absolute;right:8%;top:50%;transform:translateY(-50%);font:italic 240px/.8 Georgia,serif;color:#ffffff0b;z-index:1;pointer-events:none}
+.hero-mark span{color:#c6a66e55}
+.trust-strip{padding-top:28px;padding-bottom:24px}
+.trust-item{border-top:0;border-bottom:0;border-left:1px solid var(--line);padding:13px 20px;font-size:9px;letter-spacing:.14em}
+.trust-item:first-child{border-left:0}
+nav{margin-top:20px;border-bottom:1px solid #ded8cd;gap:5px}
+nav button{padding:12px 18px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+nav button.on{background:#171714;color:#f7f3eb}
+.sec h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,4vw,48px);font-weight:500}
+.grid{row-gap:34px}
+.p{background:#fff;box-shadow:0 3px 16px #17171408}
+.p img,.ph{aspect-ratio:4/5}
+.p>div{padding:15px 14px 17px}
+.p h3{font-size:13px;letter-spacing:.025em;text-transform:uppercase}
+.pr{font-size:15px;letter-spacing:.02em}
+.tools input,.tools select{border-radius:0;border:1px solid #ded8cd;padding:14px}
+.btn.gold{background:#c6a66e}
+footer{padding:0;text-align:left;letter-spacing:.08em}
+.footer-inner{max-width:1440px;margin:auto;padding:55px clamp(22px,6vw,90px) 25px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.footer-brand{font-size:32px!important;letter-spacing:.2em;color:#f5f1e8}
+.footer-brand span{color:#c6a66e}
+.footer-inner p{font-size:9px;letter-spacing:.24em;color:#c6a66e}
+.footer-links{font-size:10px;line-height:2.5;letter-spacing:.14em;color:#c9c2b5;text-align:right}
+.footer-copy{grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:18px;font-size:8px;letter-spacing:.16em;color:#9f998e}
+.drawer{background:#f5f3ee}
+.drawer-feature{background:#171714}
+@media(min-width:900px){.hero{width:calc(100% - 64px)}.grid{gap:28px}.p:hover{transform:translateY(-5px);box-shadow:0 16px 35px #17171412}.p{transition:transform .3s,box-shadow .3s}}
+@media(max-width:600px){.hero{width:calc(100% - 20px);min-height:420px;height:420px;margin-top:10px;padding:34px 25px}.hero::before{inset:10px}.hero h2{font-size:64px}.hero-mark{font-size:150px;right:2%}.hero-kicker{font-size:8px;letter-spacing:.18em}.hero-sub{font-size:9px!important}.hero-actions{gap:15px}.hero-actions .btn{padding:14px 15px}.trust-strip{padding-top:15px;padding-bottom:14px}.trust-item{padding:9px 6px}.footer-inner{grid-template-columns:1fr;gap:14px;padding:38px 22px 20px}.footer-links{text-align:left}.footer-copy{grid-column:1}.logo span{font-size:19px}}
 </style></head><body><div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
-const CATS=["Mujer","Hombre","Zapatillas","Calzado","Mochilas y bolsos","Blanquería"];
+const CATS=["Mujer","Hombre","Niños","Zapatillas","Calzado","Mochilas y bolsos","Blanquería"];
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ars=n=>"$"+Number(n||0).toLocaleString("es-AR");
@@ -97,7 +143,7 @@ function art(k,c1,c2){const f=CL[c1]||"#999",g=CL[c2]||"#ddd";
 return "data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 160'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#f6efe2'/><stop offset='1' stop-color='#e4d6bb'/></linearGradient></defs><rect width='120' height='160' fill='url(#g)'/><path d='${SH[k]}' fill='${f}' stroke='#b8964e' stroke-width='1.5' stroke-linejoin='round' transform='translate(0 8)'/><path d='M30 138H90' stroke='${g}' stroke-width='3' stroke-linecap='round'/><text x='60' y='153' font-family='Georgia' font-size='6' letter-spacing='2' fill='#b8964e' text-anchor='middle'>LINDON STORE</text></svg>`)}
 let WA="";
 const sb=(typeof supabase!=="undefined"&&typeof SUPABASE_URL!=="undefined"&&SUPABASE_URL&&!SUPABASE_URL.includes("TU-"))?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
-const KIND={Mujer:"t",Hombre:"t",Zapatillas:"z",Calzado:"z","Mochilas y bolsos":"b","Blanquería":"l"};
+const KIND={Mujer:"t",Hombre:"t",Niños:"t",Zapatillas:"z",Calzado:"z","Mochilas y bolsos":"b","Blanquería":"l"};
 function map(r){const v=r.variants||[],cs=[...new Set(v.map(x=>x.c))];return {id:r.id,name:r.name,cat:r.category,desc:r.description,price:+r.price,offer:+r.offer_price||0,active:r.active,imgs:(r.images&&r.images.length)?r.images:[art(KIND[r.category]||"t",cs[0],cs[1]||cs[0])],variants:v}}
 async function pull(){const [p,t]=await Promise.all([sb.from("products").select("*").eq("active",true).order("created_at",{ascending:false}),sb.from("settings").select("*")]);
  if(p.error)throw p.error;products=p.data.map(map);const c={};(t.data||[]).forEach(x=>c[x.key]=x.value);WA=(c.whatsapp||"").replace(/\D/g,"");cfg.banners=[{title:c.banner_title,sub:c.banner_sub,img:c.banner_img}];loaded=true;render()}
@@ -113,7 +159,7 @@ function head(){return `<header><button class="ic hamburger" data-menu="1" aria-
 ${admin?`<button class="ic" data-go="admin" title="Panel">⚙</button>`:""}<button class="ic" data-m="cart" title="Carrito">🛍${cartN()?`<i>${cartN()}</i>`:""}</button></div></header>`}
 function waLink(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
 function drawer(){return `<div class="drawer-back" data-menu-close="1"><aside class="drawer" onclick="event.stopPropagation()"><div class="drawer-top"><div class="serif">Explorá LINDON</div><button class="drawer-x" data-menu-close="1">✕</button></div><p class="drawer-label">COMPRAR POR GÉNERO</p><button class="drawer-feature" data-dcat="Mujer"><span>MUJER</span><small>Ropa, calzado y accesorios</small><b>›</b></button><button class="drawer-feature" data-dcat="Hombre"><span>HOMBRE</span><small>Ropa, calzado y accesorios</small><b>›</b></button><p class="drawer-label">CATEGORÍAS</p>${CATS.filter(x=>x!=="Mujer"&&x!=="Hombre").map(x=>`<button class="drawer-link" data-dcat="${x}">${x}<b>›</b></button>`).join("")}<button class="drawer-link" data-dcat="">Ver toda la tienda <b>›</b></button><div class="drawer-bottom">LINDON STORE · ESTILO PARA TODOS LOS DÍAS</div></aside></div>`;}
-function foot(){return `<footer><div class="serif" style="font-size:20px;color:var(--gold)">LINDON STORE</div>Moda · Calzado · Bolsos · Blanquería<br><br>© ${new Date().getFullYear()} Carolina Lindon</footer>`}
+function foot(){return `<footer><div class="footer-inner"><div><div class="serif footer-brand">LINDON STORE<span>.</span></div><p>ESTILO QUE TE ACOMPAÑA.</p></div><div class="footer-links">MUJER　·　HOMBRE　·　NIÑOS<br>CALZADO　·　ACCESORIOS　·　HOGAR</div><div class="footer-copy">© ${new Date().getFullYear()} LINDON STORE · TODOS LOS DERECHOS RESERVADOS</div></div></footer>`}
 function list(){
   let l=products.filter(p=>p.active!==false);
   if(S.cat)l=l.filter(p=>p.cat===S.cat);
@@ -131,7 +177,7 @@ function shop(){
   if(failed&&!loaded)return `<div class="sec"><h2>Catálogo no disponible</h2><p class="muted">No se pudo conectar con la base de datos. Intentá de nuevo en unos minutos.</p></div>`;
   const b=(cfg.banners||[])[0]||{},l=list(),home=!S.cat&&!S.q&&!S.offers;
   const offers=products.filter(p=>p.active!==false&&p.offer>0&&p.offer<p.price).slice(0,8);
-  return `${home?`<div class="hero" ${b.img?`style="background-image:url(${img(b.img)})"`:""}><p>${esc(b.sub||"Nueva temporada")}</p><h2>${esc(b.title||"Elegancia que te acompaña")}</h2><div><button class="btn gold" data-off="1">Ver ofertas</button></div></div><div class="trust-strip"><div class="trust-item">✦ <span><b>Selección especial</b>Productos elegidos</span></div><div class="trust-item">◇ <span><b>Compra simple</b>Pagá online de forma segura</span></div><div class="trust-item">↗ <span><b>Atención directa</b>Estamos para ayudarte</span></div></div>`:""}
+  return `${home?`<div class="hero" ${b.img?`style="background-image:url(${img(b.img)})"`:""}><div class="hero-copy"><span class="hero-kicker">LINDON STORE · NUEVA COLECCIÓN</span><h2>${esc(b.title||"Tu estilo.\nTu mundo.")}</h2><p class="hero-sub">${esc(b.sub||"MODA, CALZADO Y DETALLES PARA CADA MOMENTO")}</p><div class="hero-actions"><button class="btn gold" data-cat="">EXPLORAR COLECCIÓN <span>↗</span></button><button class="hero-text-link" data-off="1">VER OFERTAS</button></div></div><div class="hero-mark">L<span>.</span></div></div><div class="trust-strip"><div class="trust-item">✦ <span><b>Selección especial</b>Productos elegidos</span></div><div class="trust-item">◇ <span><b>Compra simple</b>Pagá online de forma segura</span></div><div class="trust-item">↗ <span><b>Atención directa</b>Estamos para ayudarte</span></div></div>`:""}
 <nav><button class="${!S.cat?"on":""}" data-cat="">Todo</button>${CATS.map(c=>`<button class="${S.cat===c?"on":""}" data-cat="${c}">${c}</button>`).join("")}</nav>
 <div class="tools"><input id="q" type="search" placeholder="Buscar productos…" value="${esc(S.q)}"><select id="sort"><option value="">Orden</option><option value="a" ${S.sort==="a"?"selected":""}>Menor precio</option><option value="d" ${S.sort==="d"?"selected":""}>Mayor precio</option></select></div>
 <div class="tools" style="padding-top:0"><button class="btn sm ${S.offers?"gold":"line"}" data-off="2">Ofertas</button><button class="btn sm ${S.onlyStock?"gold":"line"}" data-stk="1">Con stock</button></div>
